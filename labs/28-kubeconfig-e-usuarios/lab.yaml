@@ -1,0 +1,21 @@
+slug: cka-28-kubeconfig-e-usuarios
+titulo: Certificados, usuários e kubeconfig
+descricao: Dê acesso ao cluster a uma pessoa nova — assine o certificado dela pela API, monte o kubeconfig e libere só o que ela precisa.
+aula: 28
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: projetos
+tarefas:
+  - id: csr
+    titulo: CertificateSigningRequest bia criado e aprovado, com o certificado salvo em ~/cka/28/bia.crt
+    dica: "Página 'Certificates and Certificate Signing Requests' da documentação: request é o .csr em base64 numa linha só, signerName kubernetes.io/kube-apiserver-client, usages [client auth]. Depois kubectl certificate approve bia."
+  - id: kubeconfig
+    titulo: Arquivo ~/cka/28/bia.kubeconfig com o contexto bia@cka, usuária bia e namespace projetos
+    dica: "kubectl config --kubeconfig=ARQ set-cluster / set-credentials / set-context / use-context. O endereço e a CA do cluster saem de kubectl config view --raw."
+  - id: acesso
+    titulo: Com esse kubeconfig, bia lista pods em projetos e não enxerga os nós
+    dica: "Certificado válido só autentica. Falta autorizar: uma Role e um RoleBinding para a usuária bia no namespace projetos."

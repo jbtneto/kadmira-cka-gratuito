@@ -1,0 +1,96 @@
+# GERADO por cursos/simulados.py a partir de cka/simulados/banco.py. Lido pelo site (app/src/lib/cursos-fs.ts) e por ambiente/cka.
+# gratuito: true = aberto a qualquer conta; false = só para assinantes.
+curso: cka
+corte: 66
+duracao_min: 60
+trilhas:
+  - slug: gratuita
+    titulo: "Mock exams CKA — trilha gratuita"
+    descricao: "Duas provas no formato da CKA, cada uma em duas partes de 60 minutos (8 tarefas por parte), corte de 66%, com correção automática e nota."
+    gratuito: true
+    provas:
+      - id: g1a
+        titulo: "Mock exam 1, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 1. As partes juntas cobrem: worker NotReady, Deployment e Service com defeito, RBAC, snapshot do etcd, static pod, NetworkPolicy, NodePort, Ingress, rollout e volumes."
+        tarefas: 8
+      - id: g1b
+        titulo: "Mock exam 1, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 1. As partes juntas cobrem: worker NotReady, Deployment e Service com defeito, RBAC, snapshot do etcd, static pod, NetworkPolicy, NodePort, Ingress, rollout e volumes."
+        tarefas: 8
+      - id: g2a
+        titulo: "Mock exam 2, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 2. As partes juntas cobrem: scheduler fora do ar, DNS do cluster, ConfigMap, pedido de certificado, Kustomize, Gateway API, HPA, StorageClass e jsonpath."
+        tarefas: 8
+      - id: g2b
+        titulo: "Mock exam 2, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 2. As partes juntas cobrem: scheduler fora do ar, DNS do cluster, ConfigMap, pedido de certificado, Kustomize, Gateway API, HPA, StorageClass e jsonpath."
+        tarefas: 8
+  - slug: premium
+    titulo: "Mock exams CKA — trilha premium"
+    descricao: "Oito provas no formato da CKA, cada uma em duas partes de 60 minutos, com cenários diferentes das gratuitas: control plane fora do ar, nó NotReady, Gateway API, CRDs, Kustomize, etcd e mais."
+    gratuito: false
+    provas:
+      - id: p1a
+        titulo: "Mock exam 1, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 1. As partes juntas cobrem: kube-apiserver fora do ar, crictl no nó, Ingress com defeito, CRD, kubelet, NetworkPolicy entre namespaces, CoreDNS, antiafinidade e PV Released."
+        tarefas: 8
+      - id: p1b
+        titulo: "Mock exam 1, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 1. As partes juntas cobrem: kube-apiserver fora do ar, crictl no nó, Ingress com defeito, CRD, kubelet, NetworkPolicy entre namespaces, CoreDNS, antiafinidade e PV Released."
+        tarefas: 8
+      - id: p2a
+        titulo: "Mock exam 2, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 2. As partes juntas cobrem: kubelet com configuração quebrada, DNS sem endpoints, static pod intruso, rollback, política de saída, Ingress com dois caminhos e PVC que não liga."
+        tarefas: 8
+      - id: p2b
+        titulo: "Mock exam 2, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 2. As partes juntas cobrem: kubelet com configuração quebrada, DNS sem endpoints, static pod intruso, rollback, política de saída, Ingress com dois caminhos e PVC que não liga."
+        tarefas: 8
+      - id: p3a
+        titulo: "Mock exam 3, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 3. As partes juntas cobrem: kube-controller-manager fora do ar, kubectl top, drain com devolução do nó, dois pedidos de certificado, migração para Gateway API, initContainer e Job."
+        tarefas: 8
+      - id: p3b
+        titulo: "Mock exam 3, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 3. As partes juntas cobrem: kube-controller-manager fora do ar, kubectl top, drain com devolução do nó, dois pedidos de certificado, migração para Gateway API, initContainer e Job."
+        tarefas: 8
+      - id: p4a
+        titulo: "Mock exam 4, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 4. As partes juntas cobrem: containerd parado no worker, cota de pods, Ingress com TLS, política de saída entre namespaces, DaemonSet no control plane, credencial de registro e volume compartilhado."
+        tarefas: 8
+      - id: p4b
+        titulo: "Mock exam 4, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 4. As partes juntas cobrem: containerd parado no worker, cota de pods, Ingress com TLS, política de saída entre namespaces, DaemonSet no control plane, credencial de registro e volume compartilhado."
+        tarefas: 8
+      - id: p5a
+        titulo: "Mock exam 5, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 5. As partes juntas cobrem: scheduler com imagem errada, DNS com dois defeitos, nginx em CrashLoop, static pod no control plane, CRD, Ingress com dois hosts, probes e PriorityClass."
+        tarefas: 8
+      - id: p5b
+        titulo: "Mock exam 5, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 5. As partes juntas cobrem: scheduler com imagem errada, DNS com dois defeitos, nginx em CrashLoop, static pod no control plane, CRD, Ingress com dois hosts, probes e PriorityClass."
+        tarefas: 8
+      - id: p6a
+        titulo: "Mock exam 6, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 6. As partes juntas cobrem: kube-apiserver sem a CA, ServiceAccount inexistente, Ingress apontando para o Service errado, snapshot do etcd, estratégia de rollout, StatefulSet e CoreDNS."
+        tarefas: 8
+      - id: p6b
+        titulo: "Mock exam 6, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 6. As partes juntas cobrem: kube-apiserver sem a CA, ServiceAccount inexistente, Ingress apontando para o Service errado, snapshot do etcd, estratégia de rollout, StatefulSet e CoreDNS."
+        tarefas: 8
+      - id: p7a
+        titulo: "Mock exam 7, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 7. As partes juntas cobrem: kube-controller-manager sem kubeconfig, readinessProbe errada, drain do segundo worker, RBAC para grupo, sidecar nativo, ResourceQuota e Ingress com TLS."
+        tarefas: 8
+      - id: p7b
+        titulo: "Mock exam 7, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 7. As partes juntas cobrem: kube-controller-manager sem kubeconfig, readinessProbe errada, drain do segundo worker, RBAC para grupo, sidecar nativo, ResourceQuota e Ingress com TLS."
+        tarefas: 8
+      - id: p8a
+        titulo: "Mock exam 8, parte A — 8 tarefas em 60 minutos"
+        descricao: "Parte A de 2 do mock exam 8. As partes juntas cobrem: manifesto do scheduler fora do lugar, request de CPU impossível, Secret errado no volume, usuário por certificado, startupProbe, ConfigMap imutável e PVC por seletor."
+        tarefas: 8
+      - id: p8b
+        titulo: "Mock exam 8, parte B — 8 tarefas em 60 minutos"
+        descricao: "Parte B de 2 do mock exam 8. As partes juntas cobrem: manifesto do scheduler fora do lugar, request de CPU impossível, Secret errado no volume, usuário por certificado, startupProbe, ConfigMap imutável e PVC por seletor."
+        tarefas: 8

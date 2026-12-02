@@ -1,0 +1,22 @@
+slug: cka-85-tshoot-no
+titulo: Troubleshooting de nós — worker NotReady
+descricao: Um worker está NotReady e o outro não recebe pods. Entre nos nós, leia o systemd e o journal do kubelet e devolva o cluster ao normal.
+aula: 85
+dominio: Troubleshooting (30%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: plantao
+teste: por-ultimo
+tarefas:
+  - id: no-pronto
+    titulo: O primeiro worker voltou a ficar Ready, com o kubelet ativo e habilitado
+    dica: "No nó: systemctl status kubelet e journalctl -u kubelet --no-pager | tail -20. São dois problemas: o serviço está parado e desabilitado, e há um caminho errado em /var/lib/kubelet/config.yaml."
+  - id: agendavel
+    titulo: O segundo worker aceita pods de novo
+    dica: "SchedulingDisabled na coluna STATUS: alguém fez cordon e esqueceu. kubectl uncordon <nó>."
+  - id: ronda
+    titulo: O Deployment ronda tem as 4 réplicas prontas
+    dica: "Com os dois workers de volta, os pods Pending são agendados sozinhos."

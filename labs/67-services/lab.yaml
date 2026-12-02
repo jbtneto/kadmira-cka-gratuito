@@ -1,0 +1,24 @@
+slug: cka-67-services
+titulo: Services — ClusterIP, NodePort e endpoints
+descricao: Exponha uma aplicação dentro e fora do cluster, conserte um Service que não responde e descubra quem está atrás dele.
+aula: 67
+dominio: Services e networking (20%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: rede
+tarefas:
+  - id: clusterip
+    titulo: Service catalogo (ClusterIP) responde na porta 8080 e entrega nos pods na porta 80
+    dica: "kubectl -n rede expose deploy catalogo --port=8080 --target-port=80"
+  - id: nodeport
+    titulo: Service catalogo-externo (NodePort 30080) responde em qualquer nó
+    dica: "kubectl expose não define o nodePort: gere o YAML com --dry-run=client -o yaml, acrescente nodePort: 30080 e aplique. Ou kubectl create service nodeport --node-port."
+  - id: busca
+    titulo: O Service busca voltou a responder
+    dica: "Os endpoints existem, mas olhe a porta deles: kubectl -n rede get endpointslices e compare o targetPort com a porta em que o container escuta."
+  - id: ips
+    titulo: Arquivo ~/cka/67/pods-catalogo.txt com os IPs dos pods atrás do Service catalogo
+    dica: "kubectl -n rede get endpointslices -l kubernetes.io/service-name=catalogo -o jsonpath='{.items[*].endpoints[*].addresses[*]}'"

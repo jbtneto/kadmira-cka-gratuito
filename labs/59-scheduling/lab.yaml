@@ -1,0 +1,21 @@
+slug: cka-59-scheduling
+titulo: Scheduling — escolher o nó com seletor, afinidade, taints e tolerations
+descricao: Duas cargas não são agendadas por motivos diferentes (seletor de nó e taint). Resolva cada uma e fixe um pod num nó pelo nome.
+aula: 59
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: agenda
+tarefas:
+  - id: relatorio
+    titulo: O relatorio roda no primeiro worker, mantendo o nodeSelector disco=ssd
+    dica: "kubectl -n agenda describe pod -l app=relatorio mostra o motivo. A correção é no nó: kubectl label node cka-worker disco=ssd"
+  - id: treino
+    titulo: Deployment treino com 2 réplicas, só no nó dedicado (toleration + node affinity)
+    dica: "kubectl describe node cka-worker2 | grep -i taint. O pod precisa de tolerations para dedicado=gpu:NoSchedule e de nodeAffinity exigindo hardware=gpu."
+  - id: direto
+    titulo: Pod direto rodando no primeiro worker, fixado pelo nome do nó
+    dica: "spec.nodeName: cka-worker. Com kubectl run: --overrides='{\"spec\":{\"nodeName\":\"cka-worker\"}}'"

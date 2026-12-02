@@ -1,0 +1,24 @@
+slug: cka-54-hpa
+titulo: Autoscaling com HPA
+descricao: Um Deployment sob carga não escala. Dê a ele requests de CPU, crie um HPA e ajuste o comportamento de redução.
+aula: 54
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: pico
+tarefas:
+  - id: requests
+    titulo: O container do calculo tem request de CPU de 50m e limite de 100m
+    dica: "kubectl -n pico set resources deploy/calculo --requests=cpu=50m --limits=cpu=100m"
+  - id: hpa
+    titulo: HPA calculo com mínimo 2, máximo 6 e alvo de 50% de CPU
+    dica: "kubectl -n pico autoscale deploy calculo --min=2 --max=6 --cpu-percent=50 (ou --cpu=50% nas versões novas)"
+  - id: metricas
+    titulo: O HPA lê a métrica de CPU (não mostra unknown) e escalou acima do mínimo
+    dica: "Sem request de CPU o HPA não calcula porcentagem. kubectl -n pico describe hpa calculo mostra o motivo."
+  - id: comportamento
+    titulo: Janela de estabilização de 30 segundos para reduzir réplicas
+    dica: "spec.behavior.scaleDown.stabilizationWindowSeconds: 30 (kubectl edit hpa calculo ou kubectl patch)."

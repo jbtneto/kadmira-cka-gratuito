@@ -1,0 +1,24 @@
+slug: cka-03-kubectl-imperativo
+titulo: kubectl rápido — comandos imperativos e geração de YAML
+descricao: Crie recursos sem escrever YAML à mão, gere manifestos com dry-run e extraia dados com jsonpath.
+aula: 03
+dominio: Base (vale para a prova inteira)
+nivel: iniciante
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: cluster
+namespace: treino
+tarefas:
+  - id: pod-web
+    titulo: Pod web (nginx) com o label camada=front, Running, no namespace treino
+    dica: "kubectl -n treino run web --image=nginx:1.27-alpine --labels=camada=front"
+  - id: deploy-api
+    titulo: Deployment api com 3 réplicas prontas, exposto pelo Service api na porta 80
+    dica: "kubectl create deployment ... --replicas=3 e depois kubectl expose deployment ... --port=80"
+  - id: job-yaml
+    titulo: Arquivo ~/cka/03/job.yaml com um Job relatorio válido, gerado sem criar nada no cluster
+    dica: "kubectl create job relatorio --image=busybox:1.37 --dry-run=client -o yaml -- date > ~/cka/03/job.yaml"
+  - id: nos-versao
+    titulo: Arquivo ~/cka/03/nos.txt com uma linha por nó — nome e versão do kubelet
+    dica: "kubectl get nodes -o custom-columns=NOME:.metadata.name,VERSAO:.status.nodeInfo.kubeletVersion --no-headers"

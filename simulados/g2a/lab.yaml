@@ -1,0 +1,54 @@
+# GERADO por cursos/simulados.py a partir de cka/simulados/banco.py. Não edite: mude o banco e gere de novo.
+slug: cka-mock-g2a
+titulo: "Mock exam 2, parte A — 8 tarefas em 60 minutos"
+descricao: "Parte A de 2 do mock exam 2. As partes juntas cobrem: scheduler fora do ar, DNS do cluster, ConfigMap, pedido de certificado, Kustomize, Gateway API, HPA, StorageClass e jsonpath."
+trilha: gratuita
+gratuito: true
+dominio: Todos
+nivel: avancado
+duracao_min: 60
+corte: 66
+ambiente: kind
+plataforma: nao
+teste: por-ultimo
+tarefas:
+  - id: t01
+    titulo: "T01 (12%) O kube-scheduler volta e o pod agendado sai de Pending"
+    dica: "O kube-scheduler está em CrashLoopBackOff: o log diz que o arquivo de --kubeconfig não existe. O certo é /etc/kubernetes/scheduler.conf."
+    dom: ts
+    peso: 12
+  - id: t02
+    titulo: "T02 (12%) Deployment relatorio com as réplicas prontas"
+    dica: "CreateContainerConfigError: o Deployment aponta para o ConfigMap relatorio-config, e o que existe é relatorio-conf."
+    dom: ts
+    peso: 12
+  - id: t03
+    titulo: "T03 (13%) A ServiceAccount inspetor lê recursos do cluster inteiro"
+    dica: "Recurso sem namespace pede ClusterRole e ClusterRoleBinding: kubectl create clusterrole g2a-ver-nos --verb=get,list --resource=nodes"
+    dom: cl
+    peso: 13
+  - id: t04
+    titulo: "T04 (14%) NetworkPolicy negar-tudo em g2a-dados"
+    dica: "negar-tudo: podSelector vazio ({}), policyTypes Ingress e nenhuma regra. db-da-api: podSelector app=db, from podSelector app=api, porta 80."
+    dom: rd
+    peso: 14
+  - id: t05
+    titulo: "T05 (15%) Pod app lendo um ConfigMap por variável e um Secret por arquivo"
+    dica: "kubectl create configmap/secret generic --from-literal; no pod: env com valueFrom configMapKeyRef, e volume do tipo secret montado em /etc/senha."
+    dom: cg
+    peso: 15
+  - id: t06
+    titulo: "T06 (12%) O pod cliente recebe a resposta do Service cotacao"
+    dica: "O Service tem endpoints, mas na porta errada: targetPort 8080, e o container escuta na 80."
+    dom: ts
+    peso: 12
+  - id: t07
+    titulo: "T07 (12%) Pedido de certificado aprovado e usuário com acesso de leitura"
+    dica: "kubectl certificate approve g2a-bia; o certificado sai de .status.certificate (base64 -d). Depois, Role e RoleBinding com --user=bia."
+    dom: cl
+    peso: 12
+  - id: t08
+    titulo: "T08 (10%) StorageClass g2a-rapido com provisionamento dinâmico"
+    dica: "kubectl get sc -o yaml mostra o provisionador da classe padrão. Com WaitForFirstConsumer o PVC fica Pending até um pod usá-lo."
+    dom: st
+    peso: 10

@@ -1,0 +1,22 @@
+slug: cka-24-etcd-backup-restore
+titulo: Backup e restauração do etcd
+descricao: Tire um snapshot do etcd, provoque uma perda de dados e volte o cluster ao estado do snapshot.
+aula: 24
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: avancado
+duracao_min: 35
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: loja
+teste: final
+tarefas:
+  - id: snapshot
+    titulo: Snapshot válido em /opt/backup/etcd-snapshot.db, no nó do control plane
+    dica: "Os caminhos de certificado estão no manifesto: grep -E 'cert|key|trusted' /etc/kubernetes/manifests/etcd.yaml. Use etcdctl snapshot save com --cacert, --cert e --key."
+  - id: restaurado
+    titulo: O etcd roda a partir de /var/lib/etcd-restore e a API responde
+    dica: "etcdutl snapshot restore <arquivo> --data-dir /var/lib/etcd-restore e depois troque o hostPath do volume de dados no manifesto do etcd."
+  - id: dados
+    titulo: O estado voltou — pedidos e vitrine existem, depois-do-backup não existe
+    dica: "Se depois-do-backup ainda aparece com o hostPath já trocado, o kube-apiserver está servindo cache antigo. No nó: crictl ps --name kube-apiserver -q | xargs crictl stop (o kubelet sobe outro)."

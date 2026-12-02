@@ -1,0 +1,19 @@
+slug: cka-87-tshoot-apiserver
+titulo: Troubleshooting do kube-apiserver — quando o kubectl não responde
+descricao: A API está fora do ar e o kubectl não ajuda. Dentro do nó, com crictl e o journal, ache e conserte os dois defeitos do manifesto do kube-apiserver.
+aula: 87
+dominio: Troubleshooting (30%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: socorro
+teste: por-ultimo
+tarefas:
+  - id: api
+    titulo: A API voltou a responder
+    dica: "No nó do control plane: crictl ps -a --name kube-apiserver e crictl logs <id>. O primeiro erro fala do etcd: compare a porta de --etcd-servers com a do etcd (2379). O segundo fala de um arquivo de CA que não existe."
+  - id: funcional
+    titulo: O cluster cria pods de novo (o Deployment prova tem 2 réplicas prontas)
+    dica: "Depois que a API volta, espere um minuto: controller-manager e scheduler se reconectam sozinhos."

@@ -1,0 +1,21 @@
+slug: cka-20-kubeadm-join
+titulo: kubeadm — colocar um worker no cluster
+descricao: Um cluster kubeadm tem só o control plane. O worker está preparado, mas fora. Gere o comando de join, traga o nó e confira os certificados.
+aula: 20
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind (cluster à parte, cka-kubeadm)
+plataforma: nao
+nuvem: cluster
+teste: manual
+tarefas:
+  - id: join
+    titulo: O nó cka-kubeadm-worker faz parte do cluster e está Ready
+    dica: "No control plane: kubeadm token create --print-join-command. No worker: rode o comando impresso (neste ambiente, acrescente --ignore-preflight-errors=all, porque os nós são containers)."
+  - id: papel
+    titulo: O worker tem o label node-role.kubernetes.io/worker
+    dica: "kubectl label node cka-kubeadm-worker node-role.kubernetes.io/worker="
+  - id: certs
+    titulo: Arquivo ~/cka/20/certificados.txt com a validade dos certificados do control plane
+    dica: "No control plane: kubeadm certs check-expiration"

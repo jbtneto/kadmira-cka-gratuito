@@ -1,0 +1,21 @@
+slug: cka-72-ingress
+titulo: Ingress — rotear por host e por caminho
+descricao: Publique duas aplicações atrás de um Ingress com regras de host e de caminho, e conserte um Ingress que só devolve 404.
+aula: 72
+dominio: Services e networking (20%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: vitrine
+tarefas:
+  - id: host
+    titulo: Ingress site entrega loja.exemplo.local na aplicação loja
+    dica: "kubectl -n vitrine create ingress site --class=traefik --rule='loja.exemplo.local/*=loja:80'"
+  - id: caminho
+    titulo: O caminho /blog de loja.exemplo.local vai para a aplicação blog
+    dica: "Uma segunda regra no mesmo host: --rule='loja.exemplo.local/blog*=blog:80' (pathType Prefix)."
+  - id: legado
+    titulo: O Ingress legado responde em legado.exemplo.local
+    dica: "kubectl get ingressclass e kubectl -n vitrine describe ingress legado: confira a classe e a porta do Service de destino."

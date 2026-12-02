@@ -1,0 +1,21 @@
+slug: cka-74-ingress-tls
+titulo: Ingress com TLS
+descricao: Guarde um certificado num Secret, publique uma aplicação em HTTPS pelo Ingress e leia a validade do certificado.
+aula: 74
+dominio: Services e networking (20%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: seguro
+tarefas:
+  - id: secret
+    titulo: Secret loja-tls, do tipo TLS, com o certificado e a chave fornecidos
+    dica: "kubectl -n seguro create secret tls loja-tls --cert=$HOME/cka/74/tls.crt --key=$HOME/cka/74/tls.key"
+  - id: https
+    titulo: Ingress loja atende https://loja.seguro.local com esse certificado
+    dica: "kubectl -n seguro create ingress loja --class=traefik --rule='loja.seguro.local/*=loja:80,tls=loja-tls'"
+  - id: validade
+    titulo: Arquivo ~/cka/74/validade.txt com a data de expiração do certificado guardado no Secret
+    dica: "kubectl -n seguro get secret loja-tls -o jsonpath='{.data.tls\\.crt}' | base64 -d | openssl x509 -noout -enddate"

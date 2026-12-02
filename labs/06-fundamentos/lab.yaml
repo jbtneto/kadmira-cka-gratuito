@@ -1,0 +1,27 @@
+slug: cka-06-fundamentos
+titulo: Fundamentos — namespaces, pods, labels e YAML
+descricao: Crie um namespace e um pod de dois containers, filtre pods por label, anote e remova labels, e conserte um YAML que a API recusa.
+aula: 06
+dominio: Base (vale para a prova inteira)
+nivel: iniciante
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: base
+tarefas:
+  - id: namespace
+    titulo: Namespace estudo criado, com o label fase=inicio
+    dica: "kubectl create namespace estudo && kubectl label namespace estudo fase=inicio"
+  - id: dois-containers
+    titulo: Pod duplo em estudo, com os containers web (nginx) e aux (busybox), os dois rodando
+    dica: "Gere o pod com kubectl run duplo --image=nginx:1.27-alpine --dry-run=client -o yaml, renomeie o container para web e acrescente o segundo item na lista containers (name aux, image busybox:1.37, command sleep)."
+  - id: seletor
+    titulo: Arquivo ~/cka/06/prod-back.txt com os nomes dos pods de base que são ambiente=prod E camada=back
+    dica: "kubectl -n base get pods -l ambiente=prod,camada=back -o name (a vírgula é E)"
+  - id: anotar
+    titulo: Pods camada=front de base anotados com responsavel=time-a, e o pod p3 sem o label temporario
+    dica: "kubectl -n base annotate pods -l camada=front responsavel=time-a ; kubectl -n base label pod p3 temporario-"
+  - id: yaml
+    titulo: Pod consertado rodando em base, a partir do arquivo ~/cka/06/pod.yaml corrigido
+    dica: "kubectl apply -f mostra um erro por vez. São três: apiVersion, a indentação de containers e o nome de um campo."

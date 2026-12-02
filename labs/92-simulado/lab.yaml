@@ -1,0 +1,58 @@
+slug: cka-92-simulado
+titulo: Simulado final — 13 tarefas em 90 minutos
+descricao: Uma prova completa no formato da CKA, com tarefas de todos os domínios, peso por tarefa e nota no final. A nota de corte é 66%.
+aula: 92
+dominio: Todos
+nivel: avancado
+duracao_min: 90
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: prova
+teste: por-ultimo
+# Partes: a sessão de lab da plataforma dura no máximo 60 minutos, então o simulado pode ser feito em duas
+# sessões (ambiente/cka lab 92 a, depois ambiente/cka lab 92 b). Cada parte tem nota própria, de 0 a 100.
+parte_a: [t01, t02, t03, t04, t05, t06, t07]
+parte_a_min: 45
+parte_b: [t08, t09, t10, t11, t12, t13]
+parte_b_min: 45
+tarefas:
+  - id: t01
+    titulo: "T01 (6%) RBAC — a ServiceAccount auditor lê tudo em prova, e só lá"
+    dica: "RoleBinding (não ClusterRoleBinding) apontando para o ClusterRole view que já existe."
+  - id: t02
+    titulo: "T02 (7%) Deployment web com 3 réplicas, label tier=front e requests definidos"
+    dica: "kubectl create deployment + kubectl set resources + kubectl label. O label pedido é no Deployment."
+  - id: t03
+    titulo: "T03 (6%) Service web-np do tipo NodePort na porta 30090"
+    dica: "Gere com kubectl expose --type=NodePort --dry-run=client -o yaml e acrescente nodePort."
+  - id: t04
+    titulo: "T04 (6%) Pod fixo rodando no segundo worker"
+    dica: "nodeName ou nodeSelector com kubernetes.io/hostname."
+  - id: t05
+    titulo: "T05 (7%) ConfigMap parametros montado em /etc/parametros no pod leitor"
+    dica: "kubectl create configmap + volume do tipo configMap."
+  - id: t06
+    titulo: "T06 (8%) PV pv-prova e PVC pvc-prova ligados"
+    dica: "Classe prova nos dois, ReadWriteOnce, PV 100Mi com hostPath /mnt/prova, PVC 50Mi."
+  - id: t07
+    titulo: "T07 (9%) NetworkPolicy em prova-db — só pods acesso=banco do namespace prova chegam ao banco"
+    dica: "namespaceSelector (kubernetes.io/metadata.name: prova) e podSelector no mesmo item de from."
+  - id: t08
+    titulo: "T08 (8%) Deployment quebrado com as 2 réplicas prontas"
+    dica: "Dois problemas: a tag da imagem e um request de memória impossível."
+  - id: t09
+    titulo: "T09 (6%) Arquivo ~/cka/92/erros.txt com as linhas de ERRO do pod registrador"
+    dica: "kubectl -n prova logs registrador | grep ERRO"
+  - id: t10
+    titulo: "T10 (8%) Static pod sentinela no nó do control plane"
+    dica: "Manifesto em /etc/kubernetes/manifests no nó do control plane."
+  - id: t11
+    titulo: "T11 (7%) HPA web — mínimo 3, máximo 5, 70% de CPU"
+    dica: "kubectl -n prova autoscale deploy web --min=3 --max=5 --cpu-percent=70"
+  - id: t12
+    titulo: "T12 (10%) HTTPRoute prova-rota entrega prova.exemplo.local no Service web"
+    dica: "Já existe o Gateway prova-gw no namespace. parentRefs, hostnames e um backendRef para web:80."
+  - id: t13
+    titulo: "T13 (12%) Snapshot do etcd em /opt/prova/etcd.db no nó do control plane"
+    dica: "etcdctl snapshot save com --cacert, --cert e --key tirados de /etc/kubernetes/manifests/etcd.yaml."

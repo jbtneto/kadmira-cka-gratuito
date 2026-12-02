@@ -1,0 +1,19 @@
+slug: cka-86-tshoot-control-plane
+titulo: Troubleshooting do control plane — scheduler e controller-manager
+descricao: Pods novos ficam Pending e um Deployment não escala. Dois componentes do control plane estão fora. Conserte os manifestos dos static pods.
+aula: 86
+dominio: Troubleshooting (30%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: comando
+teste: por-ultimo
+tarefas:
+  - id: scheduler
+    titulo: O kube-scheduler está Running e o pod agendado saiu de Pending
+    dica: "kubectl -n kube-system get pods e kubectl -n kube-system logs kube-scheduler-<nó> (ou crictl logs no nó). O erro cita um arquivo que não existe: compare com ls /etc/kubernetes/*.conf e corrija /etc/kubernetes/manifests/kube-scheduler.yaml."
+  - id: controller
+    titulo: O kube-controller-manager está Running e o Deployment escala chegou a 3 réplicas
+    dica: "ErrImagePull num componente do control plane: a tag da imagem no manifesto está errada. Use a mesma versão do kube-apiserver."

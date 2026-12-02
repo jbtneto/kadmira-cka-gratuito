@@ -1,0 +1,25 @@
+slug: cka-69-coredns
+titulo: CoreDNS — resolver, consertar e personalizar
+descricao: O DNS do cluster parou de resolver nomes de Service. Conserte o Corefile, acrescente um nome estático e aumente as réplicas.
+aula: 69
+dominio: Services e networking (20%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: nomes
+teste: por-ultimo
+tarefas:
+  - id: resolve
+    titulo: Pods voltaram a resolver nomes de Service (painel.nomes.svc.cluster.local)
+    dica: "kubectl -n kube-system get cm coredns -o yaml: confira a zona do plugin kubernetes. Depois de corrigir, kubectl -n kube-system rollout restart deploy coredns."
+  - id: estatico
+    titulo: O nome legado.empresa.internal resolve para 10.10.10.10 dentro do cluster
+    dica: "Plugin hosts no Corefile: hosts { 10.10.10.10 legado.empresa.internal / fallthrough }. Só pode haver um bloco hosts por servidor."
+  - id: replicas
+    titulo: CoreDNS com 3 réplicas prontas
+    dica: "kubectl -n kube-system scale deploy coredns --replicas=3"
+  - id: arquivo
+    titulo: Arquivo ~/cka/69/painel.txt com a resolução do Service painel feita de dentro de um pod
+    dica: "kubectl -n nomes run t --rm -i --restart=Never --image=busybox:1.37 -- nslookup painel.nomes.svc.cluster.local > ~/cka/69/painel.txt"

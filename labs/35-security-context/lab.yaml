@@ -1,0 +1,21 @@
+slug: cka-35-security-context
+titulo: securityContext — usuário, sistema de arquivos e capabilities
+descricao: Crie três pods com restrições diferentes — um sem root, um com a raiz somente leitura e um com uma única capability.
+aula: 35
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: restrito
+tarefas:
+  - id: usuario
+    titulo: Pod sem-root roda como usuário 1000, grupo 3000, e os arquivos do volume pertencem ao grupo 2000
+    dica: "No nível do pod: securityContext: { runAsUser: 1000, runAsGroup: 3000, fsGroup: 2000 }. fsGroup só existe no nível do pod."
+  - id: somente-leitura
+    titulo: Pod imutavel não consegue escrever na raiz, mas escreve em /tmp
+    dica: "No container: securityContext: { readOnlyRootFilesystem: true }, mais um volume emptyDir montado em /tmp."
+  - id: capabilities
+    titulo: Pod rede tem só a capability NET_ADMIN e não pode ganhar privilégios
+    dica: "No container: securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL], add: [NET_ADMIN] } }. capabilities só existe no nível do container."

@@ -1,0 +1,21 @@
+slug: cka-62-priorityclass
+titulo: PriorityClass — quem fica quando falta espaço
+descricao: Crie duas classes de prioridade e aplique-as a uma carga crítica e a uma carga de lote que não pode desalojar ninguém.
+aula: 62
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 15
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: prioridade
+tarefas:
+  - id: classes
+    titulo: PriorityClass critica (valor 100000) e baixa (valor 100, sem preempção), nenhuma como padrão global
+    dica: "kubectl create priorityclass critica --value=100000 e kubectl create priorityclass baixa --value=100 --preemption-policy=Never"
+  - id: critica
+    titulo: Os pods do Deployment pagamentos têm prioridade 100000
+    dica: "spec.template.spec.priorityClassName: critica. O campo priority do pod é preenchido sozinho a partir da classe."
+  - id: lote
+    titulo: O pod lote usa a classe baixa
+    dica: "kubectl run não tem opção para isso: gere o YAML e acrescente priorityClassName: baixa."

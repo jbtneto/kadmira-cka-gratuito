@@ -1,0 +1,21 @@
+slug: cka-22-kubeadm-upgrade
+titulo: kubeadm — atualizar o cluster para a próxima versão
+descricao: Atualize um cluster kubeadm da v1.36 para a v1.37 — control plane primeiro, worker depois — sem perder a aplicação que roda nele.
+aula: 22
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: avancado
+duracao_min: 45
+ambiente: kind (cluster à parte, cka-kubeadm)
+plataforma: nao
+nuvem: cluster
+teste: manual
+tarefas:
+  - id: control-plane
+    titulo: O control plane está na v1.37 (API e kubelet)
+    dica: "Troque o repositório apt para v1.37, apt-get install kubeadm, kubeadm upgrade plan, kubeadm upgrade apply v1.37.x. Depois drain, apt-get install kubelet kubectl, systemctl restart kubelet, uncordon."
+  - id: worker
+    titulo: O worker está na v1.37
+    dica: "No worker é kubeadm upgrade node (não apply). O drain e o uncordon são feitos a partir de onde há kubectl."
+  - id: saudavel
+    titulo: Os dois nós estão Ready e aceitando pods, e a aplicação loja continua com 2 réplicas prontas
+    dica: "Não esqueça o kubectl uncordon em cada nó depois de atualizar o kubelet."

@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+# Linha de comando do curso CKA: sobe o cluster local e roda os labs.
+# Uso: ambiente/cka <comando>   (rode `ambiente/cka ajuda`)
+set -uo pipefail
+AQUI="$(cd "$(dirname "$0")" && pwd)"
+RAIZ="$(cd "$AQUI/.." && pwd)"
+. "$AQUI/lib.sh"
+
+# Versão do Kubernetes do cluster principal: a mesma do currículo da prova (v1.37).
+IMAGEM="${CKA_IMAGEM:-kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5}"
+
+precisa() {
+  local c
+  for c in "$@"; do
+    command -v "$c" >/dev/null 2>&1 || { echo "Falta o programa '$c'. Veja ambiente/README.md."; exit 1; }
+  done
+}
+
+# Acha a pasta do lab pelo número (08) ou pelo nome completo (31-rbac).
+lab_dir() {
+  local d
+  for d in "$RAIZ"/labs/"$1" "$RAIZ"/labs/"$1"-* "$RAIZ"/simulados/"$1"; do
+    [ -d "$d" ] && { echo "$d"; return 0; }
+  done
+  # Mock exam que está na lista mas não veio neste kit: é da trilha premium (o kit gratuito traz só a gratuita).
+  if grep -qxF "      - id: $1" "$RAIZ/simulados/trilhas.yaml" 2>/dev/null; then
+    echo "O mock exam '$1' é da trilha premium (plano Pro) e não vem neste kit. Veja https://kadmira.com.br/assinar" >&2
+  else
+    echo "Lab '$1' não encontrado. Rode: ambiente/cka labs" >&2
+  fi
+  return 1
+}
+
+titulo_lab() { grep -E '^titulo:' "$1/lab.yaml" | sed 's/^titulo: *//'; }
+
+case "${1:-ajuda}" in
+  up)
+    if [ "$CKA_MODO" = sysbox ]; then
+      precisa docker kubectl
+      if sysbox_cluster_existe "$CKA_CLUSTER"; then
+        echo "O cluster '$CKA_CLUSTER' já existe."
+      else
+        sysbox_cluster_up "$CKA_CLUSTER" "$IMAGEM" 2 "$KUBECONFIG" || exit 1
+      fi
+      kubectl wait --for=condition=Ready nodes --all --timeout=180s
+      echo "Instalando o vim nos nós (como na prova)..."
+      instala_editor "$CP" "$W1" "$W2"
+      echo; echo "Pronto. Neste terminal e nos próximos, rode:"; echo "  export KUBECONFIG=$KUBECONFIG"
+      exit 0
+    fi
+    precisa docker kind kubectl
+    if kind get clusters 2>/dev/null | grep -qx "$CKA_CLUSTER"; then
+      echo "O cluster '$CKA_CLUSTER' já existe."
+    else
+      kind create cluster --name "$CKA_CLUSTER" --image "$IMAGEM" --config "$AQUI/kind-cka.yaml" --kubeconfig "$KUBECONFIG" || exit 1
+    fi
+    kubectl wait --for=condition=Ready nodes --all --timeout=180s
+    echo "Instalando o vim nos nós (como na prova)..."
+    instala_editor "$CP" "$W1" "$W2"
+    echo
+    echo "Pronto. Neste terminal e nos próximos, rode:"
+    echo "  export KUBECONFIG=$KUBECONFIG"
+    ;;
+  down)
+    if [ "$CKA_MODO" = sysbox ]; then
+      sysbox_cluster_down "$CKA_CLUSTER"; sysbox_cluster_down "$KUBEADM_CLUSTER"; exit 0
+    fi
+    precisa kind
+    kind delete cluster --name "$CKA_CLUSTER"
+    kind delete cluster --name "$KUBEADM_CLUSTER" 2>/dev/null || true
+    ;;
+  reset)
+    "$0" down && "$0" up
+    ;;
+  status)
+    kubectl get nodes -o wide
+    kubectl get pods -A --field-selector=status.phase!=Running 2>/dev/null
+    ;;
+  env)
+    echo "export KUBECONFIG=$KUBECONFIG"
+    ;;
+  labs)
+    for d in "$RAIZ"/labs/*/; do
+      printf '%-28s %s\n' "$(basename "$d")" "$(titulo_lab "$d")"
+    done
+    ;;
+  mocks)
+    # Lista as trilhas de mock exams (simulados/trilhas.yaml).
+    awk '/^    titulo:/ {sub(/^    titulo: */,""); gsub(/"/,""); print "\n" $0}
+         /^    gratuito:/ {print ($2=="true" ? "  (gratuita)" : "  (plano Pro)")}
+         /^      - id:/ {id=$3} /^        titulo:/ {sub(/^        titulo: */,""); gsub(/"/,""); printf "  %-4s %s\n", id, $0}' "$RAIZ/simulados/trilhas.yaml"
+    echo; echo "Para começar: ambiente/cka mock <id>   (ex.: ambiente/cka mock g1a)"
+    ;;
+  lab | mock)
+    d="$(lab_dir "${2:?uso: cka lab <número>}")" || exit 1
+    echo "== Preparando o lab $(basename "$d") (pode levar um minuto)"
+    curar
+    export PARTE="${3:-}"   # simulados 92 a 94: a ou b prepara só uma parte (sessão de até 60 minutos)
+    if ! bash "$d/setup.sh" >"$home/.setup.log" 2>&1; then
+      echo "O preparo falhou. Últimas linhas de $home/.setup.log:"; tail -15 "$home/.setup.log"; exit 1
+    fi
+    echo
+    cat "$d/instructions.md"
+    echo
+    echo "Quando terminar: ambiente/cka verificar $(basename "$d" | cut -d- -f1)${PARTE:+ $PARTE}"
+    ;;
+  verificar)
+    d="$(lab_dir "${2:?uso: cka verificar <número>}")" || exit 1
+    export PARTE="${3:-}"
+    saida="$(bash "$d/verify.sh")"
+    codigo=$?
+    # Cada correção entra no histórico de quem estuda: é dele que sai o diagnóstico (ambiente/cka diagnostico).
+    itens="$(echo "$saida" | grep '^{"id":' | paste -sd, -)"
+    [ -n "$itens" ] && printf '{"quando":"%s","lab":"%s","resultado":[%s]}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(basename "$d")" "$itens" >> "$home/.historico.jsonl"
+    # Cada linha JSON vira ✔ ou ✘ com a mensagem; o resto é texto livre.
+    echo "$saida" | while IFS= read -r linha; do
+      case "$linha" in
+        '{"id":'*)
+          id="$(echo "$linha" | sed 's/^{"id":"\([^"]*\)".*/\1/')"
+          msg="$(echo "$linha" | sed 's/.*"msg":"\(.*\)"}$/\1/')"
+          t="$(grep -A1 -E "^  - id: $id\$" "$d/lab.yaml" | sed -n 's/^    titulo: *//p' | sed 's/^"//; s/"$//')"
+          case "$linha" in
+            *'"ok":true'*) echo "  ✔ ${t:-$id}" ;;
+            *) echo "  ✘ ${t:-$id}"; [ -n "$msg" ] && echo "      $msg" ;;
+          esac
+          ;;
+        *) echo "$linha" ;;
+      esac
+    done
+    exit "$codigo"
+    ;;
+  dica)
+    d="$(lab_dir "${2:?uso: cka dica <número>}")" || exit 1
+    grep -E '^    (titulo|dica):' "$d/lab.yaml" | while IFS= read -r linha; do
+      texto="$(echo "$linha" | sed 's/^    [a-z]*: *//; s/^"//; s/"$//; s/\\"/"/g')"
+      case "$linha" in
+        "    titulo:"*) echo; echo "• $texto" ;;
+        *) echo "  dica: $texto" ;;
+      esac
+    done
+    ;;
+  solucao)
+    d="$(lab_dir "${2:?uso: cka solucao <número>}")" || exit 1
+    case "$d" in
+      */simulados/*) cat "$RAIZ/solucoes/simulados/$(basename "$d")/solucao.sh" ;;
+      *) cat "$RAIZ/solucoes/$(basename "$d")/solucao.sh" ;;
+    esac
+    ;;
+  limpar)
+    d="$(lab_dir "${2:?uso: cka limpar <número>}")" || exit 1
+    bash "$d/setup.sh" limpar && echo "Lab $(basename "$d") limpo."
+    ;;
+  ssh)
+    n="${2:?uso: cka ssh <nó>   (ex.: cka ssh $W1)}"
+    docker exec -it "$n" bash
+    ;;
+  diagnostico)
+    # Onde estão as lacunas e o que estudar em seguida, a partir das correções já feitas.
+    shift
+    python3 "$AQUI/diagnostico.py" "$@"
+    ;;
+  ajuda | *)
+    cat <<TXT
+Curso CKA — ambiente local
+
+  cka up                 cria o cluster (1 control plane + 2 workers)
+  cka down               apaga o cluster
+  cka reset              apaga e cria de novo (quando algo ficou irrecuperável)
+  cka status             nós e pods com problema
+  cka env                mostra o export do KUBECONFIG do curso
+  cka labs               lista os labs
+  cka lab <n>            prepara o lab e mostra o enunciado       (ex.: cka lab 31)
+  cka verificar <n>      corrige o lab
+  cka lab 92 a | b       simulados 92 a 94 em duas sessões de até 60 minutos (verificar 92 a | b)
+  cka dica <n>           mostra as dicas de cada tarefa
+  cka solucao <n>        mostra a solução comentada
+  cka limpar <n>         desfaz o que o lab criou
+  cka mocks              lista os mock exams (dez provas, cada uma em duas partes de 8 tarefas e 60 minutos)
+  cka mock <id>          prepara um mock exam e mostra o enunciado  (ex.: cka mock g1a)
+                         verificar, dica, solucao e limpar aceitam o id do mock (ex.: cka verificar g1a)
+  cka ssh <nó>           abre um shell num nó (equivale ao ssh da prova)
+  cka diagnostico        mostra suas lacunas por domínio da prova e o que estudar em seguida
+TXT
+    ;;
+esac

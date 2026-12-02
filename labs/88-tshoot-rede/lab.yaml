@@ -1,0 +1,22 @@
+slug: cka-88-tshoot-rede
+titulo: Troubleshooting de rede — do pod ao Service
+descricao: O cliente não consegue falar com o painel. Há três defeitos em camadas diferentes — kube-proxy, Service e NetworkPolicy.
+aula: 88
+dominio: Troubleshooting (30%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: malha
+teste: por-ultimo
+tarefas:
+  - id: kube-proxy
+    titulo: O kube-proxy roda em todos os nós
+    dica: "kubectl -n kube-system get ds kube-proxy: DESIRED 0. Veja o nodeSelector do DaemonSet: nenhum nó tem aquele label. O certo é kubernetes.io/os: linux."
+  - id: endpoints
+    titulo: O Service painel tem endpoints
+    dica: "O targetPort do Service é um nome de porta. Compare com o nome da porta no container: kubectl -n malha get deploy painel -o yaml | grep -A3 ports"
+  - id: conecta
+    titulo: O pod cliente recebe a resposta do painel pelo nome do Service
+    dica: "kubectl -n malha get networkpolicy: uma política de manutenção bloqueia toda a saída do cliente (inclusive DNS). Ela não deveria mais existir."

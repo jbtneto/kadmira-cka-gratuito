@@ -1,0 +1,18 @@
+slug: cka-55-redimensionar-pods
+titulo: Redimensionar um pod sem recriá-lo
+descricao: Aumente CPU e memória de pods que estão rodando, sem apagar nenhum, e veja a diferença que a política de redimensionamento faz.
+aula: 55
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 15
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: tamanho
+tarefas:
+  - id: cpu
+    titulo: O pod api (o mesmo, sem recriar nem reiniciar) passa a ter 200m de CPU pedida e 400m de limite
+    dica: "kubectl -n tamanho patch pod api --subresource resize --patch '{\"spec\":{\"containers\":[{\"name\":\"api\",\"resources\":{\"requests\":{\"cpu\":\"200m\"},\"limits\":{\"cpu\":\"400m\"}}}]}}'"
+  - id: memoria
+    titulo: O pod cache (o mesmo) passa a ter limite de memória de 128Mi, e o container reiniciou uma vez
+    dica: "O mesmo comando, com limits.memory. Este pod tem resizePolicy RestartContainer para memória: o container reinicia, o pod não é recriado."

@@ -1,0 +1,22 @@
+slug: cka-89-tshoot-dns
+titulo: Troubleshooting — o DNS do cluster parou
+descricao: Nenhum nome resolve em nenhum namespace, e a aplicação não mudou. Há dois defeitos no DNS do cluster, em kube-system. Ache e conserte.
+aula: 89
+dominio: Troubleshooting (30%)
+nivel: avancado
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: kube-system
+teste: por-ultimo
+tarefas:
+  - id: coredns
+    titulo: O CoreDNS tem 2 réplicas prontas
+    dica: "kubectl -n kube-system get deploy coredns. Réplicas em 0: kubectl -n kube-system scale deploy coredns --replicas=2"
+  - id: service
+    titulo: O Service kube-dns tem os pods do CoreDNS como endpoints
+    dica: "Pods de pé e Service sem endpoints: compare kubectl -n kube-system get svc kube-dns -o jsonpath='{.spec.selector}' com os labels dos pods (k8s-app=kube-dns)."
+  - id: resolve
+    titulo: O pod cliente (namespace diagnostico) resolve e acessa o Service web pelo nome
+    dica: "kubectl -n diagnostico exec cliente -- nslookup web e wget -qO- http://web. Só funciona com os dois defeitos corrigidos."

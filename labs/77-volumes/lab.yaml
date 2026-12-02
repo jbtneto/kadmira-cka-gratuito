@@ -1,0 +1,24 @@
+slug: cka-77-volumes
+titulo: Volumes — emptyDir, hostPath e volumes de configuração
+descricao: Compartilhe arquivos entre dois containers, crie um volume em memória, leia arquivos do nó e destrave um pod que espera um volume que não existe.
+aula: 77
+dominio: Storage (10%)
+nivel: iniciante
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: oficina
+tarefas:
+  - id: compartilhado
+    titulo: Pod duo — o container escritor grava e o container leitor (nginx) serve o mesmo arquivo, só para leitura
+    dica: "Um emptyDir montado nos dois containers: em /dados no escritor e em /usr/share/nginx/html no leitor, com readOnly: true no leitor."
+  - id: memoria
+    titulo: Pod cache com um emptyDir em memória, limitado a 64Mi, montado em /cache
+    dica: "emptyDir: { medium: Memory, sizeLimit: 64Mi }"
+  - id: do-no
+    titulo: Pod logs-no, no primeiro worker, enxerga /var/log do nó em /host-logs, só para leitura
+    dica: "hostPath: { path: /var/log, type: Directory }, readOnly: true no volumeMount e nodeName (ou nodeSelector) para o nó."
+  - id: destravar
+    titulo: O pod projetado saiu de ContainerCreating
+    dica: "kubectl -n oficina describe pod projetado | tail -4: FailedMount, configmap tema not found. Crie o ConfigMap tema com a chave cor."

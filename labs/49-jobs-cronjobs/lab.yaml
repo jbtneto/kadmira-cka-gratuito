@@ -1,0 +1,24 @@
+slug: cka-49-jobs-cronjobs
+titulo: Jobs e CronJobs
+descricao: Rode uma tarefa em paralelo até completar, agende uma tarefa recorrente, dispare uma execução manual e conserte um Job que só falha.
+aula: 49
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: lote
+tarefas:
+  - id: job
+    titulo: Job calculo concluído — 3 execuções com sucesso, 2 em paralelo, no máximo 2 novas tentativas
+    dica: "kubectl create job calculo --image=busybox:1.37 --dry-run=client -o yaml -- sh -c 'echo ok' e acrescente completions: 3, parallelism: 2 e backoffLimit: 2 em spec."
+  - id: cronjob
+    titulo: CronJob limpeza a cada 5 minutos, sem execuções simultâneas, guardando 2 execuções bem-sucedidas
+    dica: "kubectl create cronjob limpeza --image=busybox:1.37 --schedule='*/5 * * * *' -- date ; depois concurrencyPolicy: Forbid e successfulJobsHistoryLimit: 2."
+  - id: manual
+    titulo: Job limpeza-manual criado a partir do CronJob e concluído
+    dica: "kubectl -n lote create job limpeza-manual --from=cronjob/limpeza"
+  - id: importacao
+    titulo: O Job importacao terminou com sucesso
+    dica: "kubectl -n lote logs job/importacao mostra o erro. O template de um Job não pode ser alterado: salve o YAML, apague o Job, corrija o comando e crie de novo."

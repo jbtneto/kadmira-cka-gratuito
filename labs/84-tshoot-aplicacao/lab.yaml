@@ -1,0 +1,24 @@
+slug: cka-84-tshoot-aplicacao
+titulo: Troubleshooting de aplicações — quatro defeitos, um namespace
+descricao: Nada funciona no namespace pane. Cada componente tem um defeito diferente. Diagnostique pelo status, pelos eventos e pelos logs.
+aula: 84
+dominio: Troubleshooting (30%)
+nivel: intermediario
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: pane
+tarefas:
+  - id: front
+    titulo: O Deployment front tem as 2 réplicas prontas
+    dica: "ImagePullBackOff: leia o nome da imagem com atenção em kubectl -n pane describe pod -l app=front."
+  - id: api
+    titulo: O Deployment api está pronto
+    dica: "Pending sem FailedScheduling de recurso: veja os eventos. O pod espera um PersistentVolumeClaim que não existe. Crie-o (100Mi basta)."
+  - id: fila
+    titulo: O Deployment fila parou de reiniciar e está pronto
+    dica: "kubectl -n pane logs deploy/fila (ou --previous) diz qual variável de ambiente falta."
+  - id: servico
+    titulo: O Service front responde
+    dica: "kubectl -n pane get endpointslices: vazio. Compare o selector do Service com os labels dos pods."

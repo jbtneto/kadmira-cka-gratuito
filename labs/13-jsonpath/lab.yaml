@@ -1,0 +1,27 @@
+slug: cka-13-jsonpath
+titulo: Extrair dados — jsonpath, custom-columns, ordenação e filtros
+descricao: Cinco perguntas sobre o cluster cuja resposta precisa ir para um arquivo, no formato pedido.
+aula: 13
+dominio: Base (vale para a prova inteira)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: inventario
+tarefas:
+  - id: imagens
+    titulo: imagens.txt — imagens usadas pelos pods de inventario, sem repetição, em ordem alfabética
+    dica: "kubectl -n inventario get pods -o jsonpath='{range .items[*]}{.spec.containers[*].image}{\"\\n\"}{end}' | tr ' ' '\\n' | sort -u"
+  - id: pods-por-no
+    titulo: pods-por-no.txt — uma linha por pod de inventario, com o nome do pod e o nome do nó
+    dica: "kubectl -n inventario get pods --no-headers -o custom-columns=POD:.metadata.name,NO:.spec.nodeName"
+  - id: mais-antigo
+    titulo: mais-antigo.txt — só o nome do pod mais antigo de inventario
+    dica: "kubectl -n inventario get pods --sort-by=.metadata.creationTimestamp --no-headers | head -1"
+  - id: ips
+    titulo: ips-nos.txt — o IP interno de cada nó, um por linha
+    dica: "jsonpath com filtro: {.status.addresses[?(@.type==\"InternalIP\")].address}"
+  - id: nao-rodando
+    titulo: nao-rodando.txt — nomes dos pods de inventario que não estão na fase Running
+    dica: "kubectl -n inventario get pods --field-selector=status.phase!=Running"

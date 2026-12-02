@@ -1,0 +1,24 @@
+slug: cka-37-helm
+titulo: Helm — instalar e atualizar um componente do cluster
+descricao: Instale o metrics-server com Helm, passando os valores que este cluster exige, atualize a release e registre a configuração aplicada.
+aula: 37
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind (precisa do helm instalado)
+plataforma: nao
+nuvem: cluster
+teste: manual
+tarefas:
+  - id: repo
+    titulo: Repositório metrics-server adicionado ao Helm
+    dica: "helm repo add metrics-server https://kubernetes-sigs.github.io/metrics-server/ && helm repo update"
+  - id: release
+    titulo: Release metrics-server instalada em kube-system, com kubectl top nodes funcionando
+    dica: "helm install metrics-server metrics-server/metrics-server -n kube-system --set 'args={--kubelet-insecure-tls}'. Veja as opções com helm show values."
+  - id: upgrade
+    titulo: Release atualizada para 2 réplicas, mantendo os valores anteriores
+    dica: "helm upgrade metrics-server metrics-server/metrics-server -n kube-system --reuse-values --set replicas=2"
+  - id: valores
+    titulo: Arquivo ~/cka/37/valores.yaml com os valores aplicados na release
+    dica: "helm get values metrics-server -n kube-system > ~/cka/37/valores.yaml"

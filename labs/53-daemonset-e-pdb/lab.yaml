@@ -1,0 +1,21 @@
+slug: cka-53-daemonset-e-pdb
+titulo: DaemonSet e PodDisruptionBudget
+descricao: Coloque um agente em todos os nós, outro só nos nós com um label, e proteja um Deployment de manutenções com um PodDisruptionBudget.
+aula: 53
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: vigia
+tarefas:
+  - id: pdb
+    titulo: PodDisruptionBudget atendimento-pdb garante pelo menos 2 pods disponíveis
+    dica: "kubectl -n vigia create poddisruptionbudget atendimento-pdb --selector=app=atendimento --min-available=2"
+  - id: todos-os-nos
+    titulo: DaemonSet coletor-logs com um pod pronto em cada nó, inclusive no control plane
+    dica: "Não existe kubectl create daemonset: gere um Deployment com dry-run, troque kind para DaemonSet e apague replicas e strategy. Para o control plane, falta uma toleration."
+  - id: so-ssd
+    titulo: DaemonSet agente-ssd só nos nós com o label disco=ssd
+    dica: "nodeSelector: { disco: ssd } no template do pod. kubectl get nodes -l disco=ssd mostra quantos são."

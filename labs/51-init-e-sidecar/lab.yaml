@@ -1,0 +1,21 @@
+slug: cka-51-init-e-sidecar
+titulo: Pods com mais de um container — init containers e sidecars
+descricao: Prepare conteúdo com um init container, acrescente um sidecar que expõe um log escrito em arquivo e destrave um pod que não sai da fase de inicialização.
+aula: 51
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: esteira
+tarefas:
+  - id: init
+    titulo: Pod site — um init container grava a página e o nginx a serve
+    dica: "initContainers: [{ name: preparo, image: busybox:1.37, command: [sh, -c, 'echo pronto > /work/index.html'], volumeMounts ... }] com um emptyDir montado em /work no init e em /usr/share/nginx/html no nginx."
+  - id: sidecar
+    titulo: O Deployment app ganhou o container leitor, e kubectl logs -c leitor mostra o log da aplicação
+    dica: "Acrescente à lista containers: name leitor, image busybox:1.37, command [sh, -c, 'tail -n+1 -F /var/log/app/app.log'], montando o mesmo volume logs em /var/log/app."
+  - id: destravar
+    titulo: O pod espera-banco saiu de Init e está Running
+    dica: "kubectl -n esteira logs espera-banco -c aguarda mostra o que ele espera: o nome banco resolver. Crie um Service chamado banco no namespace."

@@ -1,0 +1,27 @@
+slug: cka-60-recursos-e-quotas
+titulo: Recursos — requests, limits, LimitRange, ResourceQuota e prioridade
+descricao: Conserte um pod que pede CPU demais, defina padrões e tetos para um namespace, descubra por que um Deployment parou em duas réplicas e crie uma classe de prioridade.
+aula: 60
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: cota
+tarefas:
+  - id: enorme
+    titulo: O pod enorme está Running com um request de CPU realista
+    dica: "Insufficient cpu. requests de pod não podem ser editados: salve o YAML, ajuste para 100m e use kubectl replace --force."
+  - id: limitrange
+    titulo: LimitRange padroes em cota — request padrão de 100m e 64Mi, limite padrão de 200m e 128Mi
+    dica: "kind: LimitRange, spec.limits com type Container, defaultRequest e default. Exemplo na página 'Configure Default CPU Requests and Limits for a Namespace'."
+  - id: quota
+    titulo: ResourceQuota teto em cota — no máximo 5 pods, 1 CPU e 1Gi de requests
+    dica: "kubectl -n cota create quota teto --hard=pods=5,requests.cpu=1,requests.memory=1Gi"
+  - id: lotado
+    titulo: O Deployment lotado, em cota-cheia, chegou às 4 réplicas
+    dica: "Os pods nem aparecem: o erro está no ReplicaSet. kubectl -n cota-cheia describe rs | tail -5 e kubectl -n cota-cheia describe quota."
+  - id: prioridade
+    titulo: PriorityClass critico (valor 100000) usada pelo pod pagamento, em cota
+    dica: "kubectl create priorityclass critico --value=100000 e priorityClassName: critico no pod."

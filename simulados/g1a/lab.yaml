@@ -1,0 +1,54 @@
+# GERADO por cursos/simulados.py a partir de cka/simulados/banco.py. Não edite: mude o banco e gere de novo.
+slug: cka-mock-g1a
+titulo: "Mock exam 1, parte A — 8 tarefas em 60 minutos"
+descricao: "Parte A de 2 do mock exam 1. As partes juntas cobrem: worker NotReady, Deployment e Service com defeito, RBAC, snapshot do etcd, static pod, NetworkPolicy, NodePort, Ingress, rollout e volumes."
+trilha: gratuita
+gratuito: true
+dominio: Todos
+nivel: avancado
+duracao_min: 60
+corte: 66
+ambiente: kind
+plataforma: nao
+teste: por-ultimo
+tarefas:
+  - id: t01
+    titulo: "T01 (12%) Deployment faturas com as réplicas prontas"
+    dica: "kubectl describe pod mostra ErrImagePull: a tag tem um erro de digitação. kubectl set image deploy/faturas faturas=nginx:1.27-alpine"
+    dom: ts
+    peso: 12
+  - id: t02
+    titulo: "T02 (13%) Permissões mínimas no namespace g1a-deploys"
+    dica: "kubectl -n g1a-deploys create role gerencia-deploys --verb=get,list,update,patch --resource=deployments.apps e kubectl -n g1a-deploys create rolebinding gerencia-deploys --role=gerencia-deploys --serviceaccount=g1a-deploys:deploy-bot"
+    dom: cl
+    peso: 13
+  - id: t03
+    titulo: "T03 (14%) NetworkPolicy so-front em g1a-api-interna"
+    dica: "podSelector app=api, policyTypes Ingress, from podSelector papel=front, ports TCP 80."
+    dom: rd
+    peso: 14
+  - id: t04
+    titulo: "T04 (15%) Deployment loja atualizado e com 4 réplicas"
+    dica: "kubectl -n g1a-loja-app set image deploy/loja loja=nginx:1.28-alpine e kubectl -n g1a-loja-app scale deploy/loja --replicas=4"
+    dom: cg
+    peso: 15
+  - id: t05
+    titulo: "T05 (12%) O pod cliente recebe a resposta do Service estoque"
+    dica: "kubectl get endpointslices mostra o Service sem endpoints: o seletor (app=estoque-v2) não bate com o label dos pods (app=estoque)."
+    dom: ts
+    peso: 12
+  - id: t06
+    titulo: "T06 (10%) PV g1a-pv-dados, PVC dados e pod grava escrevendo no volume"
+    dica: "PV e PVC casam por classe, modo de acesso e tamanho (o PV precisa ser maior ou igual). O pod monta o PVC pelo nome."
+    dom: st
+    peso: 10
+  - id: t07
+    titulo: "T07 (12%) Snapshot do etcd gravado no nó do control plane"
+    dica: "No nó: ETCDCTL_API=3 etcdctl --endpoints=https://127.0.0.1:2379 --cacert=... --cert=... --key=... snapshot save /opt/mock/g1a/etcd-backup.db. Os três caminhos estão em /etc/kubernetes/manifests/etcd.yaml."
+    dom: cl
+    peso: 12
+  - id: t08
+    titulo: "T08 (12%) Arquivo erros.txt com as linhas de erro do container api"
+    dica: "kubectl -n g1a-coleta logs coletor -c api | grep ERRO > ~/cka/mock-g1a/erros.txt"
+    dom: ts
+    peso: 12

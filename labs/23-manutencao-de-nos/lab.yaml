@@ -1,0 +1,24 @@
+slug: cka-23-manutencao-de-nos
+titulo: Manutenção de nós — cordon, drain e uncordon
+descricao: Esvazie um worker para manutenção, entenda o que impede o drain, devolva o nó ao cluster e leia o que um PodDisruptionBudget permite.
+aula: 23
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: turno
+tarefas:
+  - id: drain
+    titulo: O primeiro worker foi esvaziado (o pod avulso, que não tinha controlador, não existe mais)
+    dica: "kubectl drain cka-worker --ignore-daemonsets falha duas vezes: por causa de um pod com emptyDir e de um pod sem controlador. A mensagem de erro diz qual flag acrescentar."
+  - id: devolvido
+    titulo: O primeiro worker voltou a aceitar pods e tem o label manutencao=feita
+    dica: "kubectl uncordon cka-worker && kubectl label node cka-worker manutencao=feita"
+  - id: aplicacao
+    titulo: O Deployment caixa continua com as 4 réplicas prontas
+    dica: "O drain respeita o PDB e remove um pod por vez. Espere o rollout: kubectl -n turno get pods -o wide"
+  - id: pdb
+    titulo: Arquivo ~/cka/23/interrupcoes.txt com quantas interrupções o PDB caixa-pdb permite agora
+    dica: "kubectl -n turno get pdb caixa-pdb (coluna ALLOWED DISRUPTIONS) ou -o jsonpath='{.status.disruptionsAllowed}'"

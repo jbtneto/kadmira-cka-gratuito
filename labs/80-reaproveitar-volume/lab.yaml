@@ -1,0 +1,21 @@
+slug: cka-80-reaproveitar-volume
+titulo: Volume Released — recuperar os dados de um PV sem dono
+descricao: Um PVC foi apagado e o PersistentVolume ficou em Released, com os dados dentro. Devolva o volume ao uso sem apagá-lo e ajuste a política de outro.
+aula: 80
+dominio: Storage (10%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: arquivo
+tarefas:
+  - id: reaproveitar
+    titulo: O PV pv-relatorios (o mesmo, sem recriar) está ligado ao PVC relatorios-novo
+    dica: "PV em Released guarda o claimRef do PVC antigo. Remova: kubectl patch pv pv-relatorios --type=json -p='[{\"op\":\"remove\",\"path\":\"/spec/claimRef\"}]'. Depois crie o PVC com volumeName: pv-relatorios e a mesma storageClassName."
+  - id: dados
+    titulo: O pod leitor monta o PVC em /dados e enxerga o arquivo relatorio.txt original
+    dica: "Pod com volumes[].persistentVolumeClaim.claimName: relatorios-novo. O PV tem nodeAffinity: o scheduler leva o pod para o nó certo sozinho."
+  - id: politica
+    titulo: O PV pv-temp tem a política de retenção Delete
+    dica: "kubectl patch pv pv-temp -p '{\"spec\":{\"persistentVolumeReclaimPolicy\":\"Delete\"}}'"

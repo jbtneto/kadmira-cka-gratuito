@@ -1,0 +1,24 @@
+slug: cka-27-certificados-do-cluster
+titulo: Certificados do cluster — achar, ler e conferir
+descricao: Descubra onde estão os certificados do control plane e do kubelet e extraia deles validade, nomes alternativos e emissor.
+aula: 27
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: kube-system
+tarefas:
+  - id: validade
+    titulo: ~/cka/27/validade.txt tem a data de expiração do certificado de servidor do kube-apiserver
+    dica: "O caminho está no manifesto: grep tls-cert-file /etc/kubernetes/manifests/kube-apiserver.yaml. Depois: openssl x509 -in <arquivo> -noout -enddate"
+  - id: sans
+    titulo: ~/cka/27/sans.txt tem os nomes alternativos (SAN) desse certificado
+    dica: "openssl x509 -in <arquivo> -noout -ext subjectAltName (ou -text e procure Subject Alternative Name)."
+  - id: emissor
+    titulo: ~/cka/27/emissor-kubelet.txt tem o emissor do certificado de cliente do kubelet do nó cka-worker
+    dica: "No nó: openssl x509 -in /var/lib/kubelet/pki/kubelet-client-current.pem -noout -issuer"
+  - id: ca-etcd
+    titulo: ~/cka/27/ca-etcd.txt tem o caminho do arquivo de CA que o etcd usa para validar clientes
+    dica: "grep trusted-ca-file /etc/kubernetes/manifests/etcd.yaml (o do peer não serve: é o --trusted-ca-file)."

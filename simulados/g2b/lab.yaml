@@ -1,0 +1,54 @@
+# GERADO por cursos/simulados.py a partir de cka/simulados/banco.py. Não edite: mude o banco e gere de novo.
+slug: cka-mock-g2b
+titulo: "Mock exam 2, parte B — 8 tarefas em 60 minutos"
+descricao: "Parte B de 2 do mock exam 2. As partes juntas cobrem: scheduler fora do ar, DNS do cluster, ConfigMap, pedido de certificado, Kustomize, Gateway API, HPA, StorageClass e jsonpath."
+trilha: gratuita
+gratuito: true
+dominio: Todos
+nivel: avancado
+duracao_min: 60
+corte: 66
+ambiente: kind
+plataforma: nao
+teste: por-ultimo
+tarefas:
+  - id: t01
+    titulo: "T01 (13%) Gateway portal-gw e HTTPRoute portal-rota entregando o host"
+    dica: "Gateway: gatewayClassName traefik e um listener HTTP 80. HTTPRoute: parentRefs com o nome do Gateway, hostnames e backendRefs. Confira as condições com kubectl describe."
+    dom: rd
+    peso: 13
+  - id: t02
+    titulo: "T02 (12%) Arquivos motivo.txt e codigo.txt do container que morre"
+    dica: "kubectl -n g2b-lote logs importador --previous mostra a execução anterior; o código está em kubectl describe pod (Last State, Exit Code)."
+    dom: ts
+    peso: 12
+  - id: t03
+    titulo: "T03 (13%) Arquivo nos.txt com nome e IP interno de cada nó"
+    dica: "kubectl get nodes -o jsonpath com range, ou -o custom-columns com o filtro .status.addresses[?(@.type=='InternalIP')].address"
+    dom: cl
+    peso: 13
+  - id: t04
+    titulo: "T04 (15%) HPA calculo com requests de CPU no Deployment"
+    dica: "kubectl set resources deploy/calculo --requests=cpu=100m e kubectl autoscale deploy calculo --min=2 --max=5 --cpu-percent=60"
+    dom: cg
+    peso: 15
+  - id: t05
+    titulo: "T05 (13%) Arquivo dns.txt com a consulta ao nome do Service"
+    dica: "O nome completo é <service>.<namespace>.svc.cluster.local. kubectl run tmp --rm -i --restart=Never --image=busybox:1.37 -- nslookup <nome>"
+    dom: rd
+    peso: 13
+  - id: t06
+    titulo: "T06 (10%) Pod cache com volume em memória"
+    dica: "emptyDir: { medium: Memory, sizeLimit: 64Mi }"
+    dom: st
+    peso: 10
+  - id: t07
+    titulo: "T07 (12%) Overlay do Kustomize aplicado no namespace g2b-prod"
+    dica: "kustomization.yaml do overlay: resources ../../base, namespace, namePrefix, replicas e images. Confira com kubectl kustomize e aplique com kubectl apply -k."
+    dom: cl
+    peso: 12
+  - id: t08
+    titulo: "T08 (12%) Os pods voltam a resolver nomes de Service"
+    dica: "O Deployment coredns (kube-system) está com 0 réplicas."
+    dom: ts
+    peso: 12

@@ -1,0 +1,21 @@
+slug: cka-76-gateway-api-avancado
+titulo: Gateway API além do básico — peso, cabeçalho e HTTPS
+descricao: Divida o tráfego entre duas versões, roteie por cabeçalho e acrescente um listener HTTPS a um Gateway que já existe.
+aula: 76
+dominio: Services e networking (20%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: rotas
+tarefas:
+  - id: canario
+    titulo: HTTPRoute canario divide canario.exemplo.local em 80% para loja-v1 e 20% para loja-v2
+    dica: "Dois backendRefs na mesma regra, cada um com weight: 80 e 20."
+  - id: cabecalho
+    titulo: HTTPRoute cabecalho manda para loja-v2 quem envia o cabeçalho x-versao v2, e o resto para loja-v1
+    dica: "Duas regras: a primeira com matches: [{ headers: [{ name: x-versao, value: v2 }] }] e backend loja-v2; a segunda sem matches, com loja-v1."
+  - id: https
+    titulo: O Gateway rotas-gw ganhou um listener HTTPS (443) e a HTTPRoute seguro atende https://seguro.exemplo.local
+    dica: "Secret tls rotas-tls com os arquivos de ~/cka/76; no Gateway, um segundo listener: name https, protocol HTTPS, port 443, tls: { mode: Terminate, certificateRefs: [{ name: rotas-tls }] }."

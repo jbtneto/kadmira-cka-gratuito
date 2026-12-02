@@ -1,0 +1,49 @@
+slug: cka-94-simulado-3
+titulo: Simulado 3 — 10 tarefas em 75 minutos
+descricao: Terceira prova completa — Jobs e CronJobs, rollback, securityContext, Secrets, afinidade, Services, volume em Released, nó fora do ar e DaemonSet. Nota de corte de 66%.
+aula: 94
+dominio: Todos
+nivel: avancado
+duracao_min: 75
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: prova3
+teste: por-ultimo
+# Partes: a sessão de lab da plataforma dura no máximo 60 minutos, então o simulado pode ser feito em duas
+# sessões (ambiente/cka lab 94 a, depois ambiente/cka lab 94 b). Cada parte tem nota própria, de 0 a 100.
+parte_a: [t01, t02, t03, t04, t05]
+parte_a_min: 35
+parte_b: [t06, t07, t08, t09, t10]
+parte_b_min: 40
+tarefas:
+  - id: t01
+    titulo: "T01 (8%) Job relatorio com 3 execuções concluídas, uma por vez"
+    dica: "kubectl create job gera a base; acrescente completions: 3 e parallelism: 1 em spec."
+  - id: t02
+    titulo: "T02 (8%) CronJob limpeza a cada 5 minutos, guardando 2 Jobs concluídos"
+    dica: "kubectl create cronjob limpeza --image=busybox:1.37 --schedule='*/5 * * * *' -- ... e successfulJobsHistoryLimit: 2."
+  - id: t03
+    titulo: "T03 (10%) Deployment site de volta à versão que funcionava, com 3 réplicas prontas"
+    dica: "kubectl -n prova3 rollout history deploy/site e kubectl rollout undo."
+  - id: t04
+    titulo: "T04 (10%) Pod seguro — usuário 1001, raiz somente leitura, sem capabilities"
+    dica: "runAsUser no pod ou no container; readOnlyRootFilesystem e capabilities.drop [ALL] no container."
+  - id: t05
+    titulo: "T05 (8%) Secret banco entregue ao pod cliente-db como DB_USUARIO e DB_SENHA"
+    dica: "kubectl create secret generic banco --from-literal=... e env com valueFrom.secretKeyRef."
+  - id: t06
+    titulo: "T06 (10%) Primeiro worker com o label camada=dados e o pod cache rodando só em nós com esse label"
+    dica: "kubectl label node + nodeSelector ou nodeAffinity no pod."
+  - id: t07
+    titulo: "T07 (10%) Service interno expõe o Deployment site na porta 8080"
+    dica: "kubectl -n prova3 expose deploy site --name=interno --port=8080 --target-port=80"
+  - id: t08
+    titulo: "T08 (12%) PV pv-prova3 (o mesmo) ligado ao PVC recuperado"
+    dica: "PV em Released: remova spec.claimRef e crie o PVC com volumeName: pv-prova3 e a classe prova3."
+  - id: t09
+    titulo: "T09 (12%) O segundo worker voltou a ficar Ready"
+    dica: "No nó: systemctl status kubelet. O serviço está parado: systemctl start kubelet."
+  - id: t10
+    titulo: "T10 (12%) DaemonSet coletor com um pod pronto em todos os nós, inclusive no control plane"
+    dica: "Copie um Deployment gerado, troque kind para DaemonSet, tire replicas e strategy, e acrescente a toleration do taint node-role.kubernetes.io/control-plane."

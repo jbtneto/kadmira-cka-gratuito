@@ -1,0 +1,24 @@
+slug: cka-43-crd-operador
+titulo: CRDs e operadores — cert-manager
+descricao: Investigue os CRDs de um operador instalado, leia a documentação deles pelo kubectl e crie recursos customizados que o operador transforma em um Secret TLS.
+aula: 43
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: site
+tarefas:
+  - id: lista-crds
+    titulo: Arquivo ~/cka/43/crds.txt com os CRDs do grupo cert-manager.io
+    dica: "kubectl get crd -o name | grep cert-manager.io > ~/cka/43/crds.txt"
+  - id: explain
+    titulo: Arquivo ~/cka/43/subject.txt com a documentação de spec.subject do Certificate
+    dica: "kubectl explain certificate.spec.subject > ~/cka/43/subject.txt"
+  - id: issuer
+    titulo: ClusterIssuer interno, autoassinado, com a condição Ready
+    dica: "kind: ClusterIssuer, apiVersion: cert-manager.io/v1, spec: { selfSigned: {} }"
+  - id: certificado
+    titulo: Certificate site-tls em site, emitido pelo interno, gerando o Secret site-tls
+    dica: "spec.secretName, spec.dnsNames e spec.issuerRef (name: interno, kind: ClusterIssuer). Veja kubectl explain certificate.spec."

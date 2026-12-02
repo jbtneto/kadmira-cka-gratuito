@@ -1,0 +1,21 @@
+slug: cka-58-afinidade-de-no
+titulo: Afinidade de nó — obrigatória, preferida e por exclusão
+descricao: Os workers têm labels de disco e de zona. Faça cada carga cair onde deve com nodeAffinity, usando os operadores In, NotIn e a forma preferida.
+aula: 58
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: alocacao
+tarefas:
+  - id: obrigatoria
+    titulo: As 2 réplicas do Deployment banco rodam só em nós com disco=ssd, por afinidade obrigatória
+    dica: "affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[].matchExpressions: key disco, operator In, values [ssd]."
+  - id: preferida
+    titulo: O pod relatorio prefere a zona b (peso 50), sem exigir
+    dica: "preferredDuringSchedulingIgnoredDuringExecution é uma lista de { weight, preference: { matchExpressions } }."
+  - id: exclusao
+    titulo: O pod ferramenta nunca cai em nó com disco=hdd, usando o operador NotIn
+    dica: "matchExpressions: key disco, operator NotIn, values [hdd]. Nós sem o label disco também passam nesse filtro; o control plane fica de fora por causa do taint."

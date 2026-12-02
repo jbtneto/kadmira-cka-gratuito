@@ -1,0 +1,21 @@
+slug: cka-46-comandos-e-variaveis
+titulo: Comando, argumentos e variáveis de ambiente
+descricao: Defina o que o container executa e de onde vêm as variáveis dele — valor fixo, dados do próprio pod e um comando com defeito para consertar.
+aula: 46
+dominio: Workloads e scheduling (15%)
+nivel: iniciante
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: config
+tarefas:
+  - id: eco
+    titulo: Pod eco executa echo com os argumentos "ambiente:" e o valor da variável AMBIENTE (producao)
+    dica: "command: [echo], args: [\"ambiente:\", \"$(AMBIENTE)\"] e env AMBIENTE=producao. A sintaxe $(VAR) é expandida pelo Kubernetes, sem shell."
+  - id: relogio
+    titulo: O Deployment relogio tem 1 réplica pronta
+    dica: "kubectl -n config describe pod -l app=relogio mostra o erro de StartContainer: o executável não existe. Corrija command no Deployment."
+  - id: infos
+    titulo: Pod infos tem as variáveis NO (nome do nó) e MEU_IP (IP do pod) vindas do próprio pod
+    dica: "env com valueFrom.fieldRef.fieldPath: spec.nodeName e status.podIP."

@@ -1,0 +1,21 @@
+slug: cka-09-deployment-basico
+titulo: Deployment e ReplicaSet — criar, consertar e escalar
+descricao: Crie um Deployment do zero, conserte um ReplicaSet cujos pods não sobem e escale uma aplicação que já existe.
+aula: 09
+dominio: Workloads e scheduling (15%)
+nivel: iniciante
+duracao_min: 15
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: vitrine
+tarefas:
+  - id: criar
+    titulo: Deployment web com 3 réplicas prontas da imagem nginx:1.27-alpine e o label camada=front nos pods
+    dica: "kubectl create deployment não aceita label extra: gere o YAML com --dry-run=client -o yaml e acrescente camada: front em spec.template.metadata.labels."
+  - id: replicaset
+    titulo: Os 2 pods do ReplicaSet fila estão Running com a imagem busybox:1.37
+    dica: "Corrigir a imagem no ReplicaSet não muda os pods que já existem. Depois do kubectl set image rs/fila, apague os pods para o ReplicaSet criar outros."
+  - id: escalar
+    titulo: Deployment api com 4 réplicas prontas
+    dica: "kubectl -n vitrine scale deployment api --replicas=4"

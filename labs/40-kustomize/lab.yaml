@@ -1,0 +1,24 @@
+slug: cka-40-kustomize
+titulo: Kustomize — uma base, um overlay de produção
+descricao: Escreva um overlay que muda namespace, prefixo, réplicas, limites e configuração sem tocar nos arquivos da base.
+aula: 40
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: producao
+tarefas:
+  - id: overlay
+    titulo: Overlay em ~/cka/40/overlays/producao que constrói sem erro, com a base intacta
+    dica: "O kustomization.yaml do overlay começa com resources: [../../base]. Teste com kubectl kustomize ~/cka/40/overlays/producao."
+  - id: aplicado
+    titulo: Deployment prod-web em producao com 3 réplicas prontas e o label ambiente=producao
+    dica: "namespace, namePrefix, replicas (name: web, count: 3) e labels (pairs + includeSelectors: false) resolvem. Aplique com kubectl apply -k."
+  - id: limite
+    titulo: O container web tem limite de memória de 128Mi, vindo de um patch
+    dica: "patches: com target kind Deployment name web e um patch que define resources.limits.memory."
+  - id: config
+    titulo: ConfigMap gerado com MODO=producao, usado pelo Deployment
+    dica: "configMapGenerator com behavior: merge sobre o app-config da base (literals: [MODO=producao])."

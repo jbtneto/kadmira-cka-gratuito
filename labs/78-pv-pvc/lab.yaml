@@ -1,0 +1,24 @@
+slug: cka-78-pv-pvc
+titulo: PersistentVolume e PersistentVolumeClaim
+descricao: Crie um PV e um PVC que se encaixem, use o volume num pod e descubra por que outro PVC nunca sai de Pending.
+aula: 78
+dominio: Storage (10%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: arquivo
+tarefas:
+  - id: pv
+    titulo: PV pv-relatorios — 1Gi, ReadWriteOnce, classe manual, política Retain, hostPath /mnt/dados/relatorios
+    dica: "Não existe kubectl create pv. Copie o exemplo da documentação (busque por 'persistent volume hostPath') e ajuste capacity, accessModes, storageClassName e persistentVolumeReclaimPolicy."
+  - id: pvc
+    titulo: PVC pvc-relatorios (500Mi, ReadWriteOnce, classe manual) ligado ao pv-relatorios
+    dica: "O PVC casa com um PV de mesma classe, modo de acesso compatível e capacidade maior ou igual ao pedido."
+  - id: pod
+    titulo: Pod gerador usa o PVC em /dados e gravou /dados/relatorio.txt
+    dica: "volumes: - name: dados, persistentVolumeClaim: { claimName: pvc-relatorios } e volumeMounts com mountPath /dados."
+  - id: antigo
+    titulo: O PVC pvc-antigo está Bound no pv-antigo
+    dica: "kubectl -n arquivo describe pvc pvc-antigo e kubectl get pv pv-antigo: compare tamanho e modo de acesso. Quase nada num PVC pode ser editado: apague e recrie."

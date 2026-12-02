@@ -1,0 +1,24 @@
+slug: cka-45-rollout-rollback
+titulo: Rolling update e rollback
+descricao: Uma atualização com imagem errada travou no meio. Volte à versão boa, ajuste a estratégia e publique uma nova versão sem derrubar nada.
+aula: 45
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: entregas
+tarefas:
+  - id: rollback
+    titulo: O Deployment painel voltou à imagem que funciona, com as 4 réplicas prontas
+    dica: "kubectl -n entregas rollout history deploy/painel e depois rollout undo."
+  - id: estrategia
+    titulo: Estratégia RollingUpdate com maxSurge 1 e maxUnavailable 0
+    dica: "kubectl -n entregas patch deploy painel -p '{\"spec\":{\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0}}}}'"
+  - id: nova-versao
+    titulo: Nova versão publicada — variável VERSAO=2 no container, rollout concluído
+    dica: "kubectl -n entregas set env deploy/painel VERSAO=2 e acompanhe com rollout status."
+  - id: historico
+    titulo: Arquivo ~/cka/45/historico.txt com o histórico de revisões
+    dica: "kubectl -n entregas rollout history deploy/painel > ~/cka/45/historico.txt"

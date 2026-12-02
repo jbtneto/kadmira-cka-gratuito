@@ -1,0 +1,49 @@
+slug: cka-93-simulado-2
+titulo: Simulado 2 — 10 tarefas em 75 minutos
+descricao: Segunda prova completa, com tarefas diferentes do simulado 1 — RBAC de cluster, rollout, pods com dois containers, prioridade, manutenção de nó, storage, NetworkPolicy, kubeconfig e troubleshooting. Nota de corte de 66%.
+aula: 93
+dominio: Todos
+nivel: avancado
+duracao_min: 75
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: prova2
+teste: por-ultimo
+# Partes: a sessão de lab da plataforma dura no máximo 60 minutos, então o simulado pode ser feito em duas
+# sessões (ambiente/cka lab 93 a, depois ambiente/cka lab 93 b). Cada parte tem nota própria, de 0 a 100.
+parte_a: [t01, t02, t03, t04, t05]
+parte_a_min: 35
+parte_b: [t06, t07, t08, t09, t10]
+parte_b_min: 40
+tarefas:
+  - id: t01
+    titulo: "T01 (8%) A ServiceAccount inspetor (prova2) lê nós do cluster inteiro"
+    dica: "ClusterRole com get,list em nodes + ClusterRoleBinding para --serviceaccount=prova2:inspetor. Role não serve: nó não tem namespace."
+  - id: t02
+    titulo: "T02 (10%) Deployment loja na imagem nginx:1.28-alpine com 4 réplicas prontas"
+    dica: "kubectl -n prova2 set image deploy/loja nginx=nginx:1.28-alpine e kubectl scale. Espere o rollout."
+  - id: t03
+    titulo: "T03 (10%) Pod duplo com os containers web e leitor dividindo um emptyDir"
+    dica: "Dois containers, um volume emptyDir montado nos dois (web em /usr/share/nginx/html, leitor em /dados)."
+  - id: t04
+    titulo: "T04 (8%) PriorityClass alta (50000) usada pelo pod urgente"
+    dica: "kubectl create priorityclass alta --value=50000 e priorityClassName no pod."
+  - id: t05
+    titulo: "T05 (8%) O segundo worker não recebe pods novos, e os que já estão lá continuam"
+    dica: "kubectl cordon <nó>. Não é drain: os pods ficam."
+  - id: t06
+    titulo: "T06 (12%) PV pv-prova2, PVC dados e pod grava escrevendo em /dados"
+    dica: "PV 100Mi, hostPath /mnt/prova2, classe prova2, RWO. PVC 50Mi com a mesma classe. Pod monta o PVC."
+  - id: t07
+    titulo: "T07 (12%) NetworkPolicy so-front — só pods papel=front chegam na api, porta 80"
+    dica: "podSelector app=api, policyTypes Ingress, from podSelector papel=front, ports TCP 80."
+  - id: t08
+    titulo: "T08 (10%) Contexto prova2 no kubeconfig, com o namespace prova2"
+    dica: "kubectl config set-context prova2 --cluster=<o atual> --user=<o atual> --namespace=prova2. Veja os nomes em kubectl config get-contexts."
+  - id: t09
+    titulo: "T09 (14%) Deployment fila com as 2 réplicas prontas"
+    dica: "Dois defeitos: um nodeSelector que nenhum nó atende e um erro de digitação no comando."
+  - id: t10
+    titulo: "T10 (8%) ~/cka/93/nos.txt com o nome e a versão do kubelet de cada nó"
+    dica: "kubectl get nodes -o custom-columns=NOME:.metadata.name,VERSAO:.status.nodeInfo.kubeletVersion --no-headers"

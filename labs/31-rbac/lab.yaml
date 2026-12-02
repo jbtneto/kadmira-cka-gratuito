@@ -1,0 +1,21 @@
+slug: cka-31-rbac
+titulo: RBAC — quem pode fazer o quê
+descricao: Crie ServiceAccount, Role, ClusterRole e bindings com o mínimo de permissão, e conserte um binding que não funciona.
+aula: 31
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: financeiro
+tarefas:
+  - id: sa-leitor
+    titulo: A ServiceAccount relatorios lê pods e logs em financeiro, e nada além disso
+    dica: "kubectl create role leitor-pods --verb=get,list,watch --resource=pods,pods/log e kubectl create rolebinding ... --serviceaccount=financeiro:relatorios"
+  - id: usuario-nos
+    titulo: A usuária ana lista nós do cluster, sem poder alterá-los
+    dica: "Nó não tem namespace: precisa de ClusterRole e ClusterRoleBinding. kubectl create clusterrolebinding ana-nos --clusterrole=visualiza-nos --user=ana"
+  - id: coletor
+    titulo: A ServiceAccount coletor consegue listar ConfigMaps em financeiro
+    dica: "Olhe os subjects do RoleBinding coletor-le-config: de qual namespace é a ServiceAccount citada? O caminho mais rápido é apagar e recriar o binding."

@@ -1,0 +1,24 @@
+slug: cka-42-kustomize-patches
+titulo: Kustomize — imagens, sufixos e os dois tipos de patch
+descricao: Escreva o overlay de homologação trocando a tag da imagem, removendo uma variável com patch JSON e acrescentando um sidecar com patch de mesclagem, sem tocar na base.
+aula: 42
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: homolog
+tarefas:
+  - id: transformers
+    titulo: Recursos em homolog com o sufixo -hml e a anotação time=plataforma
+    dica: "No kustomization.yaml do overlay: namespace: homolog, nameSuffix: -hml e commonAnnotations: { time: plataforma }."
+  - id: imagem
+    titulo: O container api usa a tag 1.28-alpine, trocada pelo transformador de imagens
+    dica: "images: [{ name: nginx, newTag: 1.28-alpine }]. O name é o nome da imagem na base, sem a tag."
+  - id: json
+    titulo: A variável DEBUG saiu do container api (patch JSON 6902)
+    dica: "patches: [{ target: { kind: Deployment, name: api }, patch: |- ... }] com - op: remove e path: /spec/template/spec/containers/0/env/0. O target usa o nome da BASE, sem o sufixo."
+  - id: mesclagem
+    titulo: O Deployment ganhou o container auxiliar log, sem perder o api
+    dica: "Patch de mesclagem estratégica: um Deployment parcial com containers: [{ name: log, image: busybox:1.37, command: [...] }]. A lista de containers é mesclada pelo campo name."

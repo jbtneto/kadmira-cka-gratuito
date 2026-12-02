@@ -1,0 +1,20 @@
+slug: cka-19-static-pod
+titulo: Static pods — o que o kubelet sobe sozinho
+descricao: Crie um static pod num worker, remova outro que alguém deixou para trás e descubra onde o kubelet procura os manifestos.
+aula: 19
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+tarefas:
+  - id: vigia
+    titulo: Static pod vigia rodando no primeiro worker (aparece como vigia-<nome do nó>)
+    dica: "Entre no nó (ambiente/cka ssh cka-worker) e crie o manifesto dentro da pasta de static pods. Gere o YAML com kubectl run --dry-run=client -o yaml."
+  - id: intruso
+    titulo: O pod intruso não existe mais no segundo worker
+    dica: "kubectl delete não resolve: o kubelet recria. Apague o arquivo do manifesto no nó."
+  - id: caminho
+    titulo: Arquivo ~/cka/19/static-path.txt com o diretório de static pods configurado no kubelet
+    dica: "No nó: grep staticPodPath /var/lib/kubelet/config.yaml"

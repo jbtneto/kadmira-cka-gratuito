@@ -1,0 +1,24 @@
+slug: cka-50-statefulset
+titulo: StatefulSet e Service headless
+descricao: Suba um conjunto de pods com identidade fixa e um volume para cada um, resolva o nome DNS de um pod específico e veja o que acontece com os volumes ao reduzir.
+aula: 50
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: banco
+tarefas:
+  - id: headless
+    titulo: Service db do tipo headless (sem ClusterIP), porta 80, para os pods app=db
+    dica: "kubectl -n banco create service clusterip db --clusterip=None --tcp=80:80 (o seletor fica app=db)"
+  - id: statefulset
+    titulo: StatefulSet db ligado ao Service db, com um volume de 50Mi por pod montado em /usr/share/nginx/html
+    dica: "Copie o exemplo da página 'StatefulSet Basics': serviceName, selector, template e volumeClaimTemplates."
+  - id: dns
+    titulo: Arquivo ~/cka/50/db-1.txt com a resolução DNS do pod db-1 pelo nome estável
+    dica: "O nome é <pod>.<service>.<namespace>.svc.cluster.local. Resolva de dentro de um pod: kubectl -n banco run t --rm -i --restart=Never --image=busybox:1.37 -- nslookup db-1.db.banco.svc.cluster.local"
+  - id: reduzir
+    titulo: StatefulSet reduzido para 2 réplicas, com o PVC do pod removido preservado
+    dica: "kubectl -n banco scale statefulset db --replicas=2. Confira kubectl -n banco get pvc: o dados-db-2 continua lá."

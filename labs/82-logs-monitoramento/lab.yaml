@@ -1,0 +1,24 @@
+slug: cka-82-logs-monitoramento
+titulo: Logs, eventos e consumo de recursos
+descricao: Ache o pod que mais gasta CPU, extraia erros do container certo, recupere o log de um container que já morreu e liste os avisos do namespace.
+aula: 82
+dominio: Troubleshooting (30%)
+nivel: iniciante
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: observa
+tarefas:
+  - id: cpu
+    titulo: Arquivo ~/cka/82/mais-cpu.txt com o nome do pod app=carga que mais consome CPU
+    dica: "kubectl -n observa top pods -l app=carga --sort-by=cpu --no-headers | head -1"
+  - id: erros
+    titulo: Arquivo ~/cka/82/erros.txt só com as linhas de ERRO do container auditoria do pod duplo
+    dica: "kubectl -n observa logs duplo -c auditoria | grep ERRO > ~/cka/82/erros.txt"
+  - id: anterior
+    titulo: Arquivo ~/cka/82/motivo.txt com o log da execução anterior do pod caiu
+    dica: "kubectl -n observa logs caiu --previous (se vier vazio, o container estava sendo recriado: rode de novo)"
+  - id: avisos
+    titulo: Arquivo ~/cka/82/avisos.txt com os eventos do tipo Warning do namespace
+    dica: "kubectl -n observa get events --field-selector type=Warning --sort-by=.lastTimestamp"

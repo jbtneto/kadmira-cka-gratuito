@@ -1,0 +1,54 @@
+# GERADO por cursos/simulados.py a partir de cka/simulados/banco.py. Não edite: mude o banco e gere de novo.
+slug: cka-mock-g1b
+titulo: "Mock exam 1, parte B — 8 tarefas em 60 minutos"
+descricao: "Parte B de 2 do mock exam 1. As partes juntas cobrem: worker NotReady, Deployment e Service com defeito, RBAC, snapshot do etcd, static pod, NetworkPolicy, NodePort, Ingress, rollout e volumes."
+trilha: gratuita
+gratuito: true
+dominio: Todos
+nivel: avancado
+duracao_min: 60
+corte: 66
+ambiente: kind
+plataforma: nao
+teste: por-ultimo
+tarefas:
+  - id: t01
+    titulo: "T01 (13%) Service painel-externo expondo o Deployment painel"
+    dica: "kubectl expose --type=NodePort cria o Service; a porta do nó (nodePort) se define editando o Service ou aplicando o YAML."
+    dom: rd
+    peso: 13
+  - id: t02
+    titulo: "T02 (13%) Static pod vigia-g1b rodando"
+    dica: "Gere o YAML com kubectl run --dry-run=client -o yaml e grave o arquivo na pasta staticPodPath do nó (veja /var/lib/kubelet/config.yaml)."
+    dom: cl
+    peso: 13
+  - id: t03
+    titulo: "T03 (15%) Deployment banco preso aos nós com disco=ssd"
+    dica: "kubectl label node <nó> disco=ssd; no Deployment, nodeSelector disco: ssd (ou nodeAffinity obrigatória)."
+    dom: cg
+    peso: 15
+  - id: t04
+    titulo: "T04 (12%) CronJob fechamento consertado e uma execução manual concluída"
+    dica: "O log do pod do Job mostra 'ecoh: not found': erro de digitação no comando do jobTemplate. Depois: kubectl create job fechamento-manual --from=cronjob/fechamento"
+    dom: ts
+    peso: 12
+  - id: t05
+    titulo: "T05 (13%) Ingress vendas entregando o host na aplicação"
+    dica: "kubectl -n g1b-vendas create ingress vendas --class=traefik --rule='vendas.g1b.exemplo.local/*=vendas:80'"
+    dom: rd
+    peso: 13
+  - id: t06
+    titulo: "T06 (10%) PVC acervo ligado ao PV e pod leitor rodando"
+    dica: "O PVC pede a classe acervo, e o PV é da classe acervo-g1b. O spec de um PVC não se edita: apague o pod e o PVC e recrie os dois."
+    dom: st
+    peso: 10
+  - id: t07
+    titulo: "T07 (12%) Contexto g1b-dev no kubeconfig"
+    dica: "kubectl config set-context g1b-dev --cluster=<o atual> --user=<o atual> --namespace=g1b-dev. Os nomes atuais aparecem em kubectl config get-contexts."
+    dom: cl
+    peso: 12
+  - id: t08
+    titulo: "T08 (12%) O segundo worker volta a ficar Ready e o Deployment ronda roda nele"
+    dica: "No nó: systemctl status kubelet. O serviço está parado e desabilitado: systemctl enable --now kubelet."
+    dom: ts
+    peso: 12

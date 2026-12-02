@@ -1,0 +1,24 @@
+slug: cka-11-linux-no-no
+titulo: Linux dentro do nó — systemd, journal e crictl
+descricao: Dentro de um worker, consulte serviços, conserte um serviço do systemd que não sobe, liste containers sem o kubectl e altere a configuração do kubelet.
+aula: 11
+dominio: Base (vale para a prova inteira)
+nivel: iniciante
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+teste: por-ultimo
+tarefas:
+  - id: estado
+    titulo: Arquivo ~/cka/11/kubelet.txt com o estado do serviço kubelet do primeiro worker (ativo e habilitado)
+    dica: "No nó: systemctl is-active kubelet ; systemctl is-enabled kubelet. Uma resposta por linha."
+  - id: servico
+    titulo: O serviço coletor do primeiro worker está ativo e habilitado
+    dica: "systemctl status coletor e journalctl -u coletor --no-pager | tail: Permission denied. O script existe, mas não é executável."
+  - id: containers
+    titulo: Arquivo ~/cka/11/containers.txt com os nomes dos containers em execução no primeiro worker
+    dica: "No nó: crictl ps (coluna NAME). Em uma linha: crictl ps -o json | grep '\"name\"' ou crictl ps --format ... ; copiar da tela também vale."
+  - id: kubelet
+    titulo: O primeiro worker passou a aceitar no máximo 60 pods
+    dica: "Campo maxPods em /var/lib/kubelet/config.yaml (acrescente a linha se não existir) e systemctl restart kubelet. Confira com kubectl describe node | grep -i pods."

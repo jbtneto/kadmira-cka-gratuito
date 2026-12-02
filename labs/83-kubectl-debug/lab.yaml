@@ -1,0 +1,21 @@
+slug: cka-83-kubectl-debug
+titulo: kubectl debug — investigar o que não tem shell e o que não fica de pé
+descricao: Um container sem shell e outro que morre ao iniciar. Use container efêmero e cópia de depuração para olhar dentro dos dois.
+aula: 83
+dominio: Troubleshooting (30%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: depura
+tarefas:
+  - id: efemero
+    titulo: O pod minimo tem o container efêmero investigador, apontado para o container app
+    dica: "kubectl -n depura debug minimo -it --image=busybox:1.37 --target=app -c investigador -- sh. Sem -it, passe um comando que não termina (sleep)."
+  - id: processo
+    titulo: ~/cka/83/processo.txt tem o comando do processo 1 do container app
+    dica: "Com --target o container efêmero enxerga os processos do alvo: ps dentro dele. O processo 1 também aparece em /proc/1/cmdline."
+  - id: copia
+    titulo: O pod quebrado-debug é uma cópia do quebrado que fica Running, com o comando trocado
+    dica: "kubectl -n depura debug quebrado --copy-to=quebrado-debug --container=app -- sleep 360000"

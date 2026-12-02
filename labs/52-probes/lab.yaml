@@ -1,0 +1,18 @@
+slug: cka-52-probes
+titulo: Probes — readiness, liveness e startup
+descricao: Dê probes a um Deployment que não tem nenhuma e conserte outro que reinicia sem parar por causa de uma liveness mal apontada.
+aula: 52
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 15
+ambiente: kind
+plataforma: nao
+nuvem: um-no
+namespace: central
+tarefas:
+  - id: probes
+    titulo: O Deployment atendimento tem readiness e liveness HTTP em / na porta 80, com 3 réplicas prontas
+    dica: "kubectl -n central edit deploy atendimento e acrescente readinessProbe e livenessProbe com httpGet: { path: /, port: 80 }."
+  - id: travado
+    titulo: O Deployment faturamento parou de reiniciar e está Ready
+    dica: "kubectl -n central describe pod -l app=faturamento: a liveness testa um arquivo que o container nunca cria. Ajuste a probe para algo que a aplicação de fato faz."

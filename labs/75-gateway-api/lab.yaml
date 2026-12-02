@@ -1,0 +1,21 @@
+slug: cka-75-gateway-api
+titulo: Gateway API — migrar um Ingress para Gateway e HTTPRoute
+descricao: Recrie com Gateway e HTTPRoute o roteamento que hoje é feito por um Ingress, confirme que funciona e aposente o Ingress.
+aula: 75
+dominio: Services e networking (20%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: portal
+tarefas:
+  - id: gateway
+    titulo: Gateway portal-gw (classe traefik) com listener HTTP na porta 80, aceito e programado
+    dica: "kubectl get gatewayclass. Gateway: spec.gatewayClassName e listeners [{ name: http, protocol: HTTP, port: 80 }]. kubectl explain gateway.spec.listeners ajuda."
+  - id: rota
+    titulo: HTTPRoute portal-rota entrega portal.exemplo.local na loja e /blog no blog
+    dica: "parentRefs: [{ name: portal-gw }], hostnames e duas rules com matches path PathPrefix e backendRefs (name + port)."
+  - id: migrado
+    titulo: O Ingress portal foi removido e o tráfego continua funcionando
+    dica: "Só apague o Ingress depois de testar a rota. kubectl -n portal delete ingress portal"

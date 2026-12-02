@@ -1,0 +1,21 @@
+slug: cka-71-network-policy
+titulo: NetworkPolicy — fechar tudo e abrir só o necessário
+descricao: O banco aceita conexão de qualquer pod do cluster. Feche o namespace, libere só a API e restrinja para onde a API pode sair.
+aula: 71
+dominio: Services e networking (20%)
+nivel: avancado
+duracao_min: 30
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: dados
+tarefas:
+  - id: negar
+    titulo: Política negar-tudo em dados — nenhum pod do namespace aceita entrada por padrão
+    dica: "podSelector: {} e policyTypes: [Ingress], sem nenhuma regra de ingress."
+  - id: liberar-api
+    titulo: Só os pods papel=api de namespaces time=app chegam ao db na porta 80
+    dica: "Um único item em from, com namespaceSelector E podSelector juntos (mesmo traço). Dois traços separados viram OU."
+  - id: saida
+    titulo: A api só sai para o namespace dados (porta 80) e para o DNS
+    dica: "Política de Egress em app para papel=api: uma regra para namespaceSelector de dados na porta 80 e outra liberando UDP e TCP 53. Sem a regra de DNS, o nome db.dados nem resolve."

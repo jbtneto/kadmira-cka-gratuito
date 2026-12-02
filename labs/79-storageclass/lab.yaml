@@ -1,0 +1,24 @@
+slug: cka-79-storageclass
+titulo: StorageClass e provisionamento dinâmico
+descricao: Crie uma StorageClass, torne-a a padrão do cluster e veja um PVC ganhar um volume sem ninguém criar o PV.
+aula: 79
+dominio: Storage (10%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: cofre
+tarefas:
+  - id: classe
+    titulo: StorageClass rapido — mesmo provisionador da classe atual, Retain, WaitForFirstConsumer, expansão permitida
+    dica: "kubectl get sc -o yaml mostra o provisioner em uso. reclaimPolicy, volumeBindingMode e allowVolumeExpansion ficam na raiz do objeto, não em spec."
+  - id: padrao
+    titulo: rapido é a única StorageClass padrão do cluster
+    dica: "Anotação storageclass.kubernetes.io/is-default-class: 'true' na nova e 'false' na antiga (kubectl patch sc ... ou kubectl annotate --overwrite)."
+  - id: dinamico
+    titulo: PVC cofre-dados (200Mi, sem classe declarada) ligado a um volume criado sob demanda, usado pelo pod cofre
+    dica: "Com WaitForFirstConsumer o PVC fica Pending até um pod usar: isso é esperado. Crie o pod."
+  - id: retain
+    titulo: Arquivo ~/cka/79/pv.txt com o nome do PV criado, que tem política Retain
+    dica: "kubectl -n cofre get pvc cofre-dados -o jsonpath='{.spec.volumeName}' > ~/cka/79/pv.txt"

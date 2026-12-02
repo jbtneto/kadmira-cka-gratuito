@@ -1,0 +1,21 @@
+slug: cka-34-imagens-privadas
+titulo: Imagens de registro privado — imagePullSecrets
+descricao: Uma aplicação não sobe porque a imagem vem de um registro que exige login. Crie a credencial e entregue-a ao Deployment e a uma ServiceAccount.
+aula: 34
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 15
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: privado
+tarefas:
+  - id: secret
+    titulo: Secret registro-cred do tipo docker-registry para registro.exemplo.local, usuário robo
+    dica: "kubectl -n privado create secret docker-registry registro-cred --docker-server=registro.exemplo.local --docker-username=robo --docker-password=s3nh4-do-lab"
+  - id: deployment
+    titulo: O Deployment app usa o Secret para baixar a imagem
+    dica: "spec.template.spec.imagePullSecrets: [{ name: registro-cred }]. Fica no nível do pod, ao lado de containers, não dentro do container."
+  - id: conta
+    titulo: Pods que usam a ServiceAccount construtor recebem a credencial sem declarar nada
+    dica: "kubectl -n privado patch serviceaccount construtor -p '{\"imagePullSecrets\":[{\"name\":\"registro-cred\"}]}'"

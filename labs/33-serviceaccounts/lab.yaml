@@ -1,0 +1,21 @@
+slug: cka-33-serviceaccounts
+titulo: ServiceAccount com permissão de cluster
+descricao: Dê a uma aplicação identidade própria, permissão de leitura sobre os nós e um token com validade curta.
+aula: 33
+dominio: Arquitetura, instalação e configuração (25%)
+nivel: intermediario
+duracao_min: 20
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: monitor
+tarefas:
+  - id: conta
+    titulo: ServiceAccount coletor no namespace monitor, usada pelo pod agente
+    dica: "kubectl -n monitor create serviceaccount coletor. No pod: spec.serviceAccountName (kubectl run aceita --overrides, ou gere o YAML com --dry-run=client -o yaml)."
+  - id: permissao
+    titulo: A coletor lista e lê nós do cluster inteiro, e não consegue apagar nem ler Secrets
+    dica: "Nó não tem namespace: precisa de ClusterRole e ClusterRoleBinding. kubectl create clusterrole leitor-de-nos --verb=get,list,watch --resource=nodes e kubectl create clusterrolebinding ... --serviceaccount=monitor:coletor"
+  - id: token
+    titulo: ~/cka/33/token.txt tem um token válido da coletor
+    dica: "kubectl -n monitor create token coletor --duration=1h > ~/cka/33/token.txt"

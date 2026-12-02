@@ -1,0 +1,21 @@
+slug: cka-61-afinidade-e-topologia
+titulo: Afinidade entre pods e distribuição por nó
+descricao: Separe réplicas em nós diferentes, cole um pod no mesmo nó de outro e distribua um Deployment de forma equilibrada.
+aula: 61
+dominio: Workloads e scheduling (15%)
+nivel: avancado
+duracao_min: 25
+ambiente: kind
+plataforma: nao
+nuvem: cluster
+namespace: espalha
+tarefas:
+  - id: separados
+    titulo: Deployment cache com 2 réplicas, nunca duas no mesmo nó (anti-afinidade obrigatória)
+    dica: "podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution com labelSelector app=cache e topologyKey kubernetes.io/hostname."
+  - id: juntos
+    titulo: Pod colado rodando no mesmo nó do pod banco (afinidade obrigatória)
+    dica: "podAffinity.requiredDuringSchedulingIgnoredDuringExecution com labelSelector app=banco e topologyKey kubernetes.io/hostname."
+  - id: equilibrado
+    titulo: Deployment front com 4 réplicas distribuídas de forma equilibrada entre os nós (diferença máxima de 1)
+    dica: "topologySpreadConstraints: maxSkew 1, topologyKey kubernetes.io/hostname, whenUnsatisfiable DoNotSchedule, labelSelector app=front. Parou em 2 réplicas? O control plane, com taint, está entrando na conta com zero pods: acrescente nodeTaintsPolicy: Honor."

@@ -1,0 +1,24 @@
+slug: cka-47-configmap-secret
+titulo: ConfigMaps e Secrets na prática
+descricao: Crie ConfigMap e Secret, injete-os como variáveis e como arquivos, e conserte um pod que não sobe por causa de uma chave que não existe.
+aula: 47
+dominio: Workloads e scheduling (15%)
+nivel: intermediario
+duracao_min: 25
+ambiente: kind
+plataforma: sim
+nuvem: um-no
+namespace: cadastro
+tarefas:
+  - id: objetos
+    titulo: ConfigMap app-config e Secret db-credenciais criados com as chaves pedidas
+    dica: "kubectl create configmap app-config --from-literal=... e kubectl create secret generic db-credenciais --from-literal=..."
+  - id: variaveis
+    titulo: O container do cadastro enxerga APP_MODO, APP_COR e DB_SENHA
+    dica: "envFrom com configMapRef para o ConfigMap inteiro; env com valueFrom.secretKeyRef para uma chave do Secret. kubectl set env deploy/cadastro --from=configmap/app-config ajuda."
+  - id: arquivos
+    titulo: O ConfigMap app-config está montado em /etc/app
+    dica: "volumes: - name: cfg, configMap: { name: app-config } e volumeMounts: - name: cfg, mountPath: /etc/app"
+  - id: fila
+    titulo: O Deployment fila está Ready e com FILA_URL preenchida
+    dica: "kubectl -n cadastro describe pod -l app=fila mostra CreateContainerConfigError. Compare a chave pedida com as chaves do ConfigMap fila-config."
