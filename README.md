@@ -4,7 +4,7 @@ Os labs e os mock exams gratuitos do curso, para rodar na sua máquina com corre
 https://kadmira.com.br/cursos/cka
 
 O curso é gratuito: as aulas ficam no site e pedem só uma conta. Este kit traz os labs, os simulados do curso
-e os mock exams da trilha gratuita. O conteúdo é da Kadmira e é para estudo pessoal: https://kadmira.com.br/termos
+e os mock exams da trilha gratuita. O conteúdo é da Kadmira e é para estudo pessoal.
 
 ## Começar
 ```bash
@@ -29,4 +29,4 @@ ambiente/cka verificar 06
 Corrigimos e acrescentamos labs com frequência. Para receber: `git pull`.
 Achou um erro? Escreva para contato@kadmira.com.br com o número do lab e a saída do `verificar`.
 
-<sub>Versão do kit: 2e191a9</sub>
+<sub>Versão do kit: 4461e64</sub>
