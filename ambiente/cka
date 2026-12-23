@@ -24,7 +24,7 @@ lab_dir() {
   done
   # Mock exam que está na lista mas não veio neste kit: é da trilha premium (o kit gratuito traz só a gratuita).
   if grep -qxF "      - id: $1" "$RAIZ/simulados/trilhas.yaml" 2>/dev/null; then
-    echo "O mock exam '$1' é da trilha premium (plano Pro) e não vem neste kit. Veja https://kadmira.com.br/assinar" >&2
+    echo "O mock exam '$1' é da trilha premium, que ainda não está disponível. Este kit traz os mock exams gratuitos: veja a lista com 'ambiente/cka mocks'." >&2
   else
     echo "Lab '$1' não encontrado. Rode: ambiente/cka labs" >&2
   fi
@@ -87,7 +87,7 @@ case "${1:-ajuda}" in
   mocks)
     # Lista as trilhas de mock exams (simulados/trilhas.yaml).
     awk '/^    titulo:/ {sub(/^    titulo: */,""); gsub(/"/,""); print "\n" $0}
-         /^    gratuito:/ {print ($2=="true" ? "  (gratuita)" : "  (plano Pro)")}
+         /^    gratuito:/ {print ($2=="true" ? "  (gratuita)" : "  (premium: ainda não disponível)")}
          /^      - id:/ {id=$3} /^        titulo:/ {sub(/^        titulo: */,""); gsub(/"/,""); printf "  %-4s %s\n", id, $0}' "$RAIZ/simulados/trilhas.yaml"
     echo; echo "Para começar: ambiente/cka mock <id>   (ex.: ambiente/cka mock g1a)"
     ;;

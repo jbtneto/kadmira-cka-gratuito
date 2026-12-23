@@ -7,7 +7,7 @@ novas, mais tarefas por prova e o peso de cada domínio igual ao do currículo o
 | Trilha | Provas | Acesso |
 |---|---|---|
 | Gratuita | `g1a`, `g1b`, `g2a`, `g2b` | qualquer conta |
-| Premium | `p1a`, `p1b` ... `p8a`, `p8b` | plano Pro |
+| Premium | `p1a`, `p1b` ... `p8a`, `p8b` | ainda não disponível |
 
 A prova real dura 120 minutos: para simular, faça as partes A e B em seguida. Cada parte tem nota de 0 a 100%.
 
